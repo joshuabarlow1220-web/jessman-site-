@@ -39,6 +39,25 @@
       text-transform: uppercase;
       text-decoration: none;
       color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+    .menu-btn {
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .menu-btn:hover {
+      background: var(--slate-dark);
+      color: var(--cream);
     }
     .eyebrow {
       font-size: 0.76rem;
@@ -56,6 +75,12 @@
       flex-direction: column;
       justify-content: center;
     }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
     .home-hero {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
@@ -65,17 +90,17 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .home-hero h1 {
+    .home-hero h1, .page-head h1 {
       margin: 8px 0 12px;
       font-weight: 400;
-      font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
       line-height: 1.12;
     }
     .lead {
       margin: 0;
       color: var(--muted);
       font-size: 1rem;
-      max-width: 44ch;
+      max-width: 48ch;
     }
     .artwork-frame {
       aspect-ratio: 1 / 1;
@@ -88,6 +113,126 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+    .page-head {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .info-card {
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+    .info-card h2 {
+      margin: 4px 0 8px;
+      font-weight: 400;
+      font-size: 1.25rem;
+    }
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 9px 16px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .back-link:hover {
+      background: var(--slate-dark);
+      color: var(--cream);
+    }
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 40, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .popup-backdrop.open {
+      display: flex;
+    }
+    .popup {
+      width: min(440px, 100%);
+      background: var(--cream-soft);
+      border: 1px solid var(--slate-dark);
+      padding: 28px;
+    }
+    .popup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .popup-head h2 {
+      margin: 0;
+      font-weight: 400;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .close-btn {
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      background: var(--slate-dark);
+      color: var(--cream);
+    }
+    .popup-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .popup-list button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .popup-list button:hover,
+    .popup-list button.active {
+      border-color: var(--slate-dark);
+      background: var(--cream);
+    }
+    .popup-list span {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
     footer {
       max-width: 1040px;
@@ -112,7 +257,7 @@
       letter-spacing: 0.02em;
     }
     @media (max-width: 780px) {
-      .home-hero {
+      .home-hero, .info-grid {
         grid-template-columns: 1fr;
         gap: 24px;
       }
@@ -124,24 +269,90 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="./">Jessman Sterling</a>
-    <span class="eyebrow">Home</span>
+    <button class="brand" type="button" data-page="home">Jessman Sterling</button>
+    <button class="menu-btn" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="menuPopup">Menu</button>
   </header>
 
   <main>
-    <section class="home-hero" aria-label="Home">
-      <div>
-        <span class="eyebrow">Official Home</span>
-        <h1>Jessman Sterling</h1>
-        <p class="lead">
-          <em>Jessman Sterling</em> (June 10, 2022) &middot; <em>Second Guessing</em> (October 20, 2023).
-        </p>
-      </div>
-      <div class="artwork-frame">
-        <img src="2xlp-debut-gatefold.jpeg" alt="Jessman Sterling debut 2xLP gatefold" />
+    <section id="page-home" class="page active" aria-label="Home">
+      <div class="home-hero">
+        <div>
+          <span class="eyebrow">Official Home</span>
+          <h1>Jessman Sterling</h1>
+          <p class="lead">
+            <em>Jessman Sterling</em> (June 10, 2022) &middot; <em>Second Guessing</em> (October 20, 2023).
+          </p>
+        </div>
+        <div class="artwork-frame">
+          <img src="2xlp-debut-gatefold.jpeg" alt="Jessman Sterling debut 2xLP gatefold" />
+        </div>
       </div>
     </section>
+
+    <section id="page-releases" class="page" aria-label="Releases">
+      <div class="page-head">
+        <span class="eyebrow">Catalog</span>
+        <h1>Releases</h1>
+        <p class="lead">Official LP, EP, and physical vinyl &amp; CD editions.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="eyebrow">LP &middot; June 10, 2022</span>
+          <h2>Jessman Sterling</h2>
+          <p>Debut full-length album featuring the 2xLP gatefold mockup, 180g black LP, and alternate covers.</p>
+        </div>
+        <div class="info-card">
+          <span class="eyebrow">EP &middot; October 20, 2023</span>
+          <h2>Second Guessing</h2>
+          <p>Six-track follow-up EP including &ldquo;Drive Slow,&rdquo; &ldquo;hush,&rdquo; and &ldquo;Last Word.&rdquo;</p>
+        </div>
+      </div>
+      <button class="back-link" type="button" data-page="home">Back to Home</button>
+    </section>
+
+    <section id="page-tour" class="page" aria-label="Tour and Dates">
+      <div class="page-head">
+        <span class="eyebrow">Live &amp; Appearances</span>
+        <h1>Tour &amp; Dates</h1>
+        <p class="lead">Upcoming dates and recent career milestones will be listed here.</p>
+      </div>
+      <div class="info-card">
+        <span class="eyebrow">Schedule</span>
+        <h2>2024 Appearances</h2>
+        <p>No additional tour dates announced yet. Check back for updates from Signal Records / Columbia Records.</p>
+      </div>
+      <button class="back-link" type="button" data-page="home">Back to Home</button>
+    </section>
+
+    <section id="page-press" class="page" aria-label="Press and Imprint">
+      <div class="page-head">
+        <span class="eyebrow">Label &amp; Inquiries</span>
+        <h1>Press &amp; Imprint</h1>
+        <p class="lead">Released via Signal Records, in partnership with Columbia Records.</p>
+      </div>
+      <div class="info-card">
+        <span class="eyebrow">Imprint</span>
+        <h2>Signal Records / Columbia Records</h2>
+        <p>For press, radio, and licensing inquiries, please contact the Signal Records publicity desk.</p>
+      </div>
+      <button class="back-link" type="button" data-page="home">Back to Home</button>
+    </section>
   </main>
+
+  <div class="popup-backdrop" id="menuPopup" role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-hidden="true">
+    <div class="popup">
+      <div class="popup-head">
+        <h2 id="menuTitle">Menu</h2>
+        <button class="close-btn" id="closeMenu" type="button">Close</button>
+      </div>
+      <ul class="popup-list">
+        <li><button type="button" class="active" data-page="home">Home <span>Main</span></button></li>
+        <li><button type="button" data-page="releases">Releases <span>LP &amp; EP</span></button></li>
+        <li><button type="button" data-page="tour">Tour &amp; Dates <span>Archive</span></button></li>
+        <li><button type="button" data-page="press">Press &amp; Imprint <span>Signal</span></button></li>
+      </ul>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-top">
@@ -152,5 +363,6 @@
       &copy; 2024 Signal Records / Columbia Records, a Division of Sony Music Entertainment. All rights reserved.
     </div>
   </footer>
-</body>
-</html>
+
+  <script>
+    var openMenuBtn = document.getElementById('openMenu
