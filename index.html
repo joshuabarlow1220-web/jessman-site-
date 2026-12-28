@@ -26,6 +26,9 @@
       line-height: 1.5;
     }
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -37,7 +40,6 @@
       letter-spacing: 0.18em;
       font-size: 0.9rem;
       text-transform: uppercase;
-      text-decoration: none;
       color: var(--ink);
       cursor: pointer;
       background: none;
@@ -45,7 +47,12 @@
       padding: 0;
       font-family: inherit;
     }
-    .menu-btn {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-btn, .bag-btn {
       border: 1px solid var(--slate-dark);
       background: transparent;
       color: var(--slate-dark);
@@ -55,7 +62,7 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .menu-btn:hover {
+    .menu-btn:hover, .bag-btn:hover {
       background: var(--slate-dark);
       color: var(--cream);
     }
@@ -67,20 +74,17 @@
     }
     main {
       flex: 1;
-      max-width: 1040px;
+      max-width: 1140px;
       width: 100%;
       margin: 0 auto;
-      padding: 56px 24px 72px;
+      padding: 48px 24px 80px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .page {
-      display: none;
-    }
-    .page.active {
-      display: block;
-    }
+    .page { display: none; }
+    .page.active { display: block; }
+    /* Home Hero */
     .home-hero {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
@@ -102,6 +106,12 @@
       font-size: 1rem;
       max-width: 48ch;
     }
+    .hero-cta {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .artwork-frame {
       aspect-ratio: 1 / 1;
       background: var(--slate-light);
@@ -114,30 +124,143 @@
       object-fit: cover;
       display: block;
     }
+    /* Shared Page Headers & Controls */
     .page-head {
-      padding-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 24px;
     }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--slate-dark);
+      background: var(--slate-dark);
+      color: var(--cream);
+    }
+    /* Store Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .card { display: flex; flex-direction: column; }
+    .card.hidden { display: none; }
+    .square {
+      aspect-ratio: 1 / 1;
+      background: var(--slate-light);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      cursor: pointer;
+    }
+    .square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--cream);
+      color: var(--slate-dark);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.96rem;
+    }
+    .title-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin: 6px 0 12px;
+      flex: 1;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .inspect-btn {
+      border: 1px solid var(--slate-dark);
+      background: transparent;
+      color: var(--slate-dark);
+      padding: 10px 12px;
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .add-btn {
+      border: 1px solid var(--slate-dark);
+      background: var(--slate-dark);
+      color: var(--cream);
+      padding: 10px 16px;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .add-btn:hover { opacity: 0.92; }
+    /* Info Pages */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
     .info-card {
       background: var(--cream-soft);
       border: 1px solid var(--line);
-      padding: 20px;
+      padding: 24px;
     }
     .info-card h2 {
-      margin: 4px 0 8px;
+      margin: 6px 0 8px;
       font-weight: 400;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
     }
     .info-card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
     .back-link {
       display: inline-block;
@@ -155,6 +278,7 @@
       background: var(--slate-dark);
       color: var(--cream);
     }
+    /* Menu Popup */
     .popup-backdrop {
       position: fixed;
       inset: 0;
@@ -165,9 +289,7 @@
       padding: 20px;
       z-index: 60;
     }
-    .popup-backdrop.open {
-      display: flex;
-    }
+    .popup-backdrop.open { display: flex; }
     .popup {
       width: min(440px, 100%);
       background: var(--cream-soft);
@@ -234,11 +356,111 @@
       text-transform: uppercase;
       color: var(--muted);
     }
+    /* Edition Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 40, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream-soft);
+      border: 1px solid var(--slate-dark);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+    }
+    .modal img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .includes-list { margin: 10px 0 16px; padding-left: 18px; font-size: 0.88rem; }
+    .modal-tracks { margin: 8px 0 18px; padding-left: 20px; font-size: 0.84rem; color: var(--muted); }
+    /* Bag Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 40, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: var(--cream-soft);
+      border-left: 1px solid var(--slate-dark);
+      padding: 28px 24px;
+      transition: right 0.25s ease;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { right: 0; }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 18px 0; border-top: 1px solid var(--line); }
+    .drawer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+      gap: 12px;
+    }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button { width: 26px; height: 26px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .checkout-panel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checkout-panel.open { display: flex; }
+    .checkout-panel input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--slate-dark);
+      min-height: 1.2em;
+    }
+    /* Footer */
     footer {
-      max-width: 1040px;
+      max-width: 1140px;
       width: 100%;
       margin: 0 auto;
       padding: 24px 24px 40px;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -256,24 +478,24 @@
       color: var(--muted);
       letter-spacing: 0.02em;
     }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 780px) {
-      .home-hero, .info-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      header {
-        padding: 14px 16px;
-      }
+      .home-hero, .grid-3, .info-grid, .modal { grid-template-columns: 1fr; gap: 24px; }
+      header { padding: 14px 16px; }
     }
   </style>
 </head>
 <body>
   <header>
     <button class="brand" type="button" data-page="home">Jessman Sterling</button>
-    <button class="menu-btn" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="menuPopup">Menu</button>
+    <div class="header-actions">
+      <button class="bag-btn" id="openBag" type="button">Bag (<span id="bagCount">0</span>)</button>
+      <button class="menu-btn" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="menuPopup">Menu</button>
+    </div>
   </header>
 
   <main>
+    <!-- HOME (ONLY VIEW VISIBLE ON LOAD) -->
     <section id="page-home" class="page active" aria-label="Home">
       <div class="home-hero">
         <div>
@@ -282,6 +504,10 @@
           <p class="lead">
             <em>Jessman Sterling</em> (June 10, 2022) &middot; <em>Second Guessing</em> (October 20, 2023).
           </p>
+          <div class="hero-cta">
+            <button class="add-btn" type="button" data-page="store">Shop Vinyl &amp; CD</button>
+            <button class="inspect-btn" type="button" id="heroMenuBtn">Open Menu</button>
+          </div>
         </div>
         <div class="artwork-frame">
           <img src="2xlp-debut-gatefold.jpeg" alt="Jessman Sterling debut 2xLP gatefold" />
@@ -289,46 +515,151 @@
       </div>
     </section>
 
-    <section id="page-releases" class="page" aria-label="Releases">
+    <!-- VINYL & CD STORE -->
+    <section id="page-store" class="page" aria-label="Vinyl and CD Store">
       <div class="page-head">
-        <span class="eyebrow">Catalog</span>
-        <h1>Releases</h1>
-        <p class="lead">Official LP, EP, and physical vinyl &amp; CD editions.</p>
+        <div>
+          <span class="eyebrow">Official Store</span>
+          <h1>Vinyl &amp; CD Editions</h1>
+        </div>
+        <span class="eyebrow">Click Card For Contents</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter editions">
+        <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
+        <button class="filter-btn" type="button" data-filter="2xlp">2xLP Gatefolds</button>
+        <button class="filter-btn" type="button" data-filter="lp">12&Prime; LPs</button>
+        <button class="filter-btn" type="button" data-filter="cd">CD</button>
+      </div>
+      <div class="grid-3">
+        <article class="card" data-category="2xlp">
+          <div class="square" data-open-edition="2xlp-debut">
+            <span class="badge">Debut 2xLP</span>
+            <img src="2xlp-debut-gatefold.jpeg" alt="Jessman Sterling debut 2xLP gatefold mockup" />
+          </div>
+          <div class="meta">
+            <button class="title-btn" type="button" data-open-edition="2xlp-debut">Jessman Sterling - Debut 2xLP Gatefold</button>
+            <span>$48.00</span>
+          </div>
+          <p class="sub">Two-LP debut pressing with cream &amp; slate-grey discs, lyric insert, and gatefold sleeve.</p>
+          <div class="card-actions">
+            <button class="add-btn" type="button" data-id="2xlp-debut" data-title="Jessman Sterling - Debut 2xLP Gatefold" data-price="48">Add to Bag</button>
+            <button class="inspect-btn" type="button" data-open-edition="2xlp-debut">What's Inside</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="2xlp">
+          <div class="square" data-open-edition="2xlp-archive">
+            <span class="badge">Archive 2xLP</span>
+            <img src="2xlp-deluxe-gatefold.jpeg" alt="Complete Archive 2xLP gatefold set" />
+          </div>
+          <div class="meta">
+            <button class="title-btn" type="button" data-open-edition="2xlp-archive">Complete Archive - 2xLP Gatefold</button>
+            <span>$48.00</span>
+          </div>
+          <p class="sub">Double gatefold uniting Jessman Sterling (LP) and Second Guessing (EP).</p>
+          <div class="card-actions">
+            <button class="add-btn" type="button" data-id="2xlp-archive" data-title="Complete Archive - 2xLP Gatefold" data-price="48">Add to Bag</button>
+            <button class="inspect-btn" type="button" data-open-edition="2xlp-archive">What's Inside</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="lp">
+          <div class="square" data-open-edition="lp-black">
+            <span class="badge">Standard LP</span>
+            <img src="81b1877d.jpeg" alt="Jessman Sterling 180g black vinyl pressing" />
+          </div>
+          <div class="meta">
+            <button class="title-btn" type="button" data-open-edition="lp-black">Jessman Sterling - 180g Black LP</button>
+            <span>$32.00</span>
+          </div>
+          <p class="sub">Standard black 180g pressing with lyric &amp; credit insert.</p>
+          <div class="card-actions">
+            <button class="add-btn" type="button" data-id="lp-black" data-title="Jessman Sterling - 180g Black LP" data-price="32">Add to Bag</button>
+            <button class="inspect-btn" type="button" data-open-edition="lp-black">What's Inside</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="lp">
+          <div class="square" data-open-edition="lp-diner">
+            <span class="badge">Alt Cover</span>
+            <img src="lp-alt-diner.jpeg" alt="Dinner and a Movie cream vinyl LP alt cover" />
+          </div>
+          <div class="meta">
+            <button class="title-btn" type="button" data-open-edition="lp-diner">Dinner &amp; a Movie - Cream LP</button>
+            <span>$34.00</span>
+          </div>
+          <p class="sub">Alternate late-night diner booth jacket with cream pressing.</p>
+          <div class="card-actions">
+            <button class="add-btn" type="button" data-id="lp-diner" data-title="Dinner &amp; a Movie - Cream LP" data-price="34">Add to Bag</button>
+            <button class="inspect-btn" type="button" data-open-edition="lp-diner">What's Inside</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="lp">
+          <div class="square" data-open-edition="lp-moon">
+            <span class="badge">Alt Cover</span>
+            <img src="lp-alt-moon.jpeg" alt="Full Moon midnight blue marbled vinyl LP alt cover" />
+          </div>
+          <div class="meta">
+            <button class="title-btn" type="button" data-open-edition="lp-moon">Full Moon - Midnight Marbled LP</button>
+            <span>$34.00</span>
+          </div>
+          <p class="sub">Alternate highway windshield jacket with midnight blue marbled disc.</p>
+          <div class="card-actions">
+            <button class="add-btn" type="button" data-id="lp-moon" data-title="Full Moon - Midnight Marbled LP" data-price="34">Add to Bag</button>
+            <button class="inspect-btn" type="button" data-open-edition="lp-moon">What's Inside</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="cd">
+          <div class="square" data-open-edition="cd-porch">
+            <span class="badge">CD Edition</span>
+            <img src="cd-lp-porch.jpeg" alt="Done with the Day CD jewel case alt cover" />
+          </div>
+          <div class="meta">
+            <button class="title-btn" type="button" data-open-edition="cd-porch">Done with the Day - Standard CD</button>
+            <span>$14.00</span>
+          </div>
+          <p class="sub">Clear-tray jewel case with acoustic porch alternate cover.</p>
+          <div class="card-actions">
+            <button class="add-btn" type="button" data-id="cd-porch" data-title="Done with the Day - Standard CD" data-price="14">Add to Bag</button>
+            <button class="inspect-btn" type="button" data-open-edition="cd-porch">What's Inside</button>
+          </div>
+        </article>
+      </div>
+      <button class="back-link" type="button" data-page="home">Back to Home</button>
+    </section>
+
+    <!-- TOUR & DATES -->
+    <section id="page-tour" class="page" aria-label="Tour and Dates">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Live &amp; Appearances</span>
+          <h1>Tour &amp; Dates</h1>
+        </div>
       </div>
       <div class="info-grid">
         <div class="info-card">
-          <span class="eyebrow">LP &middot; June 10, 2022</span>
-          <h2>Jessman Sterling</h2>
-          <p>Debut full-length album featuring the 2xLP gatefold mockup, 180g black LP, and alternate covers.</p>
+          <span class="eyebrow">Schedule</span>
+          <h2>2024 Appearances</h2>
+          <p>No additional tour dates announced yet. Check back for updates from Signal Records / Columbia Records.</p>
         </div>
         <div class="info-card">
-          <span class="eyebrow">EP &middot; October 20, 2023</span>
-          <h2>Second Guessing</h2>
-          <p>Six-track follow-up EP including &ldquo;Drive Slow,&rdquo; &ldquo;hush,&rdquo; and &ldquo;Last Word.&rdquo;</p>
+          <span class="eyebrow">Alerts</span>
+          <h2>Routing Updates</h2>
+          <p>Physical pressing allocations and venue holds are posted first through the official menu archive.</p>
         </div>
       </div>
       <button class="back-link" type="button" data-page="home">Back to Home</button>
     </section>
 
-    <section id="page-tour" class="page" aria-label="Tour and Dates">
-      <div class="page-head">
-        <span class="eyebrow">Live &amp; Appearances</span>
-        <h1>Tour &amp; Dates</h1>
-        <p class="lead">Upcoming dates and recent career milestones will be listed here.</p>
-      </div>
-      <div class="info-card">
-        <span class="eyebrow">Schedule</span>
-        <h2>2024 Appearances</h2>
-        <p>No additional tour dates announced yet. Check back for updates from Signal Records / Columbia Records.</p>
-      </div>
-      <button class="back-link" type="button" data-page="home">Back to Home</button>
-    </section>
-
+    <!-- PRESS & IMPRINT -->
     <section id="page-press" class="page" aria-label="Press and Imprint">
       <div class="page-head">
-        <span class="eyebrow">Label &amp; Inquiries</span>
-        <h1>Press &amp; Imprint</h1>
-        <p class="lead">Released via Signal Records, in partnership with Columbia Records.</p>
+        <div>
+          <span class="eyebrow">Label &amp; Inquiries</span>
+          <h1>Press &amp; Imprint</h1>
+        </div>
       </div>
       <div class="info-card">
         <span class="eyebrow">Imprint</span>
@@ -339,6 +670,7 @@
     </section>
   </main>
 
+  <!-- MENU POP-UP -->
   <div class="popup-backdrop" id="menuPopup" role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-hidden="true">
     <div class="popup">
       <div class="popup-head">
@@ -347,12 +679,55 @@
       </div>
       <ul class="popup-list">
         <li><button type="button" class="active" data-page="home">Home <span>Main</span></button></li>
-        <li><button type="button" data-page="releases">Releases <span>LP &amp; EP</span></button></li>
-        <li><button type="button" data-page="tour">Tour &amp; Dates <span>Archive</span></button></li>
+        <li><button type="button" data-page="store">Vinyl &amp; CD Store <span>6 Editions</span></button></li>
+        <li><button type="button" data-page="tour">Tour &amp; Dates <span>Schedule</span></button></li>
         <li><button type="button" data-page="press">Press &amp; Imprint <span>Signal</span></button></li>
       </ul>
     </div>
   </div>
+
+  <!-- WHAT'S INSIDE MODAL -->
+  <div class="modal-backdrop" id="editionModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <img id="modalImg" src="" alt="" />
+      <div>
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow" id="modalFormat"></div>
+            <h3 id="modalTitle" style="margin:4px 0 2px;font-weight:400;"></h3>
+            <div id="modalPrice" style="font-size:0.95rem;"></div>
+          </div>
+          <button type="button" id="closeModal" style="border:none;background:none;font-size:1.2rem;cursor:pointer;">X</button>
+        </div>
+        <strong class="eyebrow" style="display:block;margin-top:14px;">What is Inside</strong>
+        <ul class="includes-list" id="modalIncludes"></ul>
+        <strong class="eyebrow">Tracklist</strong>
+        <ol class="modal-tracks" id="modalTracks"></ol>
+        <button class="add-btn" type="button" id="modalAddBtn" style="width:100%;">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING BAG DRAWER -->
+  <div class="drawer-backdrop" id="bagBackdrop"></div>
+  <aside class="drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="letter-spacing:0.1em;text-transform:uppercase;font-size:0.86rem;">Shopping Bag</strong>
+      <button id="closeBag" type="button" style="border:none;background:none;font-size:1.1rem;cursor:pointer;">X</button>
+    </div>
+    <div class="drawer-items" id="bagItems"></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.95rem;">
+      <span>Subtotal</span>
+      <strong id="bagSubtotal">$0.00</strong>
+    </div>
+    <button class="add-btn" id="startCheckoutBtn" type="button" style="width:100%;">Checkout</button>
+    <form class="checkout-panel" id="checkoutForm">
+      <input type="email" id="checkoutEmail" placeholder="Email for demo receipt" required />
+      <input type="text" id="checkoutZip" placeholder="Postal / ZIP code" required />
+      <button class="add-btn" type="submit" style="width:100%;">Confirm Demo Order</button>
+    </form>
+    <div class="status-note" id="bagStatus" aria-live="polite"></div>
+  </aside>
 
   <footer>
     <div class="footer-top">
@@ -365,4 +740,251 @@
   </footer>
 
   <script>
-    var openMenuBtn = document.getElementById('openMenu
+    var STORAGE_KEY = 'jessman_sterling_bag_v1';
+    var LP_TRACKS = [
+      'Dinner & a Movie (3:18)', 'The Lucky Star (3:42)', 'I Like to Pretend (2:58)',
+      'Done with the Day (3:31)', 'Same Old Song (3:09)', 'Head of the Love Club (3:25)',
+      'Take You Down (3:51)', 'Full Moon (4:04)', 'Paris, Country (3:15)',
+      'My First Year as Batman (3:38)', 'Million Times Over (3:47)', 'Paige & Poynt (4:12)',
+      'Weekend Plans (Bonus) (3:06)'
+    ];
+    var EP_TRACKS = [
+      'Too Close to Call (3:09)', 'Second Guessing (3:22)', 'Drive Slow (3:35)',
+      'Overthinker (2:58)', 'hush (3:41)', 'Last Word (3:50)'
+    ];
+    var EDITIONS = {
+      '2xlp-debut': {
+        id: '2xlp-debut', title: 'Jessman Sterling - Debut 2xLP Gatefold', price: 48,
+        format: 'Debut 2xLP Gatefold - June 10, 2022', img: '2xlp-debut-gatefold.jpeg',
+        includes: [
+          'Disc 1: Cream 12-inch vinyl LP',
+          'Disc 2: Slate-grey translucent 12-inch vinyl LP',
+          'Gatefold jacket & printed lyric insert',
+          'Signed poster insert (D2C store mockup)'
+        ],
+        tracks: LP_TRACKS
+      },
+      '2xlp-archive': {
+        id: '2xlp-archive', title: 'Complete Archive - 2xLP Gatefold', price: 48,
+        format: 'Deluxe Gatefold 2xLP - D2C Edition', img: '2xlp-deluxe-gatefold.jpeg',
+        includes: [
+          'Disc 1: Jessman Sterling (180g LP)',
+          'Disc 2: Second Guessing (12" EP)',
+          'Gatefold credits & anti-static sleeves'
+        ],
+        tracks: LP_TRACKS.map(function(t) { return 'LP - ' + t; }).concat(EP_TRACKS.map(function(t) { return 'EP - ' + t; }))
+      },
+      'lp-black': {
+        id: 'lp-black', title: 'Jessman Sterling - 180g Black LP', price: 32,
+        format: 'Standard 12" Vinyl LP - June 10, 2022', img: '81b1877d.jpeg',
+        includes: ['1x 180g black vinyl LP', 'Printed lyric & credit insert'],
+        tracks: LP_TRACKS
+      },
+      'lp-diner': {
+        id: 'lp-diner', title: 'Dinner & a Movie - Cream LP', price: 34,
+        format: 'Alternate Cover 12" LP - D2C Variant', img: 'lp-alt-diner.jpeg',
+        includes: ['1x warm cream 12" LP', 'Alternate diner booth jacket', '12x12" photo card insert'],
+        tracks: LP_TRACKS
+      },
+      'lp-moon': {
+        id: 'lp-moon', title: 'Full Moon - Midnight Marbled LP', price: 34,
+        format: 'Alternate Cover 12" LP - D2C Variant', img: 'lp-alt-moon.jpeg',
+        includes: ['1x midnight blue marbled LP', 'Alternate highway windshield jacket', 'Lyric insert'],
+        tracks: LP_TRACKS
+      },
+      'cd-porch': {
+        id: 'cd-porch', title: 'Done with the Day - Standard CD', price: 14,
+        format: 'Compact Disc - Clear-Tray Jewel Case', img: 'cd-lp-porch.jpeg',
+        includes: ['1x optical CD disc', 'Clear-tray jewel case with porch alt art', '8-page booklet'],
+        tracks: LP_TRACKS
+      }
+    };
+
+    /* Page & Menu Routing */
+    var openMenuBtn = document.getElementById('openMenu');
+    var heroMenuBtn = document.getElementById('heroMenuBtn');
+    var closeMenuBtn = document.getElementById('closeMenu');
+    var menuPopup = document.getElementById('menuPopup');
+    var pages = document.querySelectorAll('.page');
+    var pageButtons = document.querySelectorAll('[data-page]');
+
+    function showMenu() {
+      menuPopup.className = 'popup-backdrop open';
+      menuPopup.setAttribute('aria-hidden', 'false');
+    }
+    function hideMenu() {
+      menuPopup.className = 'popup-backdrop';
+      menuPopup.setAttribute('aria-hidden', 'true');
+    }
+    function openPage(name) {
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].className = 'page';
+      }
+      var target = document.getElementById('page-' + name);
+      if (target) target.className = 'page active';
+
+      var menuItems = menuPopup.querySelectorAll('[data-page]');
+      for (var j = 0; j < menuItems.length; j++) {
+        menuItems[j].className = (menuItems[j].getAttribute('data-page') === name) ? 'active' : '';
+      }
+      hideMenu();
+      window.scrollTo(0, 0);
+    }
+
+    openMenuBtn.onclick = showMenu;
+    heroMenuBtn.onclick = showMenu;
+    closeMenuBtn.onclick = hideMenu;
+    menuPopup.onclick = function(e) { if (e.target === menuPopup) hideMenu(); };
+    for (var k = 0; k < pageButtons.length; k++) {
+      pageButtons[k].addEventListener('click', function() {
+        openPage(this.getAttribute('data-page'));
+      });
+    }
+
+    /* Store Filters */
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var storeCards = document.querySelectorAll('#page-store .card');
+    for (var f = 0; f < filterBtns.length; f++) {
+      filterBtns[f].addEventListener('click', function() {
+        var category = this.getAttribute('data-filter');
+        for (var fb = 0; fb < filterBtns.length; fb++) {
+          filterBtns[fb].className = (filterBtns[fb] === this) ? 'filter-btn active' : 'filter-btn';
+        }
+        for (var sc = 0; sc < storeCards.length; sc++) {
+          var matches = (category === 'all' || storeCards[sc].getAttribute('data-category') === category);
+          storeCards[sc].className = matches ? 'card' : 'card hidden';
+        }
+      });
+    }
+
+    /* Edition Modal & Shopping Bag */
+    var bag = {};
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) bag = JSON.parse(saved) || {};
+    } catch (err) {
+      bag = {};
+    }
+
+    var drawer = document.getElementById('bagDrawer');
+    var backdrop = document.getElementById('bagBackdrop');
+    var modal = document.getElementById('editionModal');
+    var checkoutForm = document.getElementById('checkoutForm');
+    var bagStatus = document.getElementById('bagStatus');
+    var activeEdition = null;
+
+    function saveBag() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bag));
+      } catch (err) {}
+    }
+    function openDrawer() { drawer.className = 'drawer open'; backdrop.className = 'drawer-backdrop open'; }
+    function closeDrawer() {
+      drawer.className = 'drawer';
+      backdrop.className = 'drawer-backdrop';
+      checkoutForm.className = 'checkout-panel';
+    }
+    document.getElementById('openBag').onclick = openDrawer;
+    document.getElementById('closeBag').onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    function openEditionModal(key) {
+      var info = EDITIONS[key];
+      if (!info) return;
+      activeEdition = { id: info.id, title: info.title, price: info.price };
+      document.getElementById('modalImg').src = info.img;
+      document.getElementById('modalImg').alt = info.title;
+      document.getElementById('modalFormat').textContent = info.format;
+      document.getElementById('modalTitle').textContent = info.title;
+      document.getElementById('modalPrice').textContent = '$' + info.price.toFixed(2);
+      document.getElementById('modalIncludes').innerHTML = info.includes.map(function(x) { return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('modalTracks').innerHTML = info.tracks.map(function(x) { return '<li>' + x + '</li>'; }).join('');
+      modal.className = 'modal-backdrop open';
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeEditionModal() { modal.className = 'modal-backdrop'; modal.setAttribute('aria-hidden', 'true'); }
+
+    var triggers = document.querySelectorAll('[data-open-edition]');
+    for (var m = 0; m < triggers.length; m++) {
+      triggers[m].addEventListener('click', function() { openEditionModal(this.getAttribute('data-open-edition')); });
+    }
+    document.getElementById('closeModal').onclick = closeEditionModal;
+    modal.onclick = function(e) { if (e.target === modal) closeEditionModal(); };
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { hideMenu(); closeEditionModal(); closeDrawer(); }
+    });
+
+    function renderBag() {
+      var count = 0, subtotal = 0, rows = [];
+      for (var id in bag) {
+        if (!bag.hasOwnProperty(id)) continue;
+        var item = bag[id];
+        count += item.qty;
+        subtotal += item.qty * item.price;
+        rows.push(
+          '<div class="drawer-row">' +
+            '<div><div>' + item.title + '</div><small style="color:#5C6670;">$' + item.price.toFixed(2) + '</small></div>' +
+            '<div class="qty">' +
+              '<button type="button" onclick="updateQty(\'' + id + '\', -1)">-</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button type="button" onclick="updateQty(\'' + id + '\', 1)">+</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+      document.getElementById('bagCount').textContent = count;
+      document.getElementById('bagSubtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('bagItems').innerHTML = rows.join('') || '<p class="sub">Your bag is empty.</p>';
+      saveBag();
+    }
+    window.updateQty = function(id, delta) {
+      if (!bag[id]) return;
+      bag[id].qty += delta;
+      if (bag[id].qty <= 0) delete bag[id];
+      bagStatus.textContent = '';
+      renderBag();
+    };
+    function addToBag(item) {
+      var priceNum = Number(item.price);
+      if (!bag[item.id]) bag[item.id] = { title: item.title, price: priceNum, qty: 0 };
+      bag[item.id].qty += 1;
+      bagStatus.textContent = '';
+      renderBag();
+      openDrawer();
+    }
+    var addBtns = document.querySelectorAll('.add-btn[data-id]');
+    for (var n = 0; n < addBtns.length; n++) {
+      addBtns[n].addEventListener('click', function() {
+        addToBag({ id: this.getAttribute('data-id'), title: this.getAttribute('data-title'), price: this.getAttribute('data-price') });
+      });
+    }
+    document.getElementById('modalAddBtn').onclick = function() {
+      if (!activeEdition) return;
+      addToBag(activeEdition);
+      closeEditionModal();
+    };
+    document.getElementById('startCheckoutBtn').onclick = function() {
+      var hasItems = false;
+      for (var k in bag) {
+        if (bag.hasOwnProperty(k)) { hasItems = true; break; }
+      }
+      if (!hasItems) {
+        bagStatus.textContent = 'Add an edition before checking out.';
+        return;
+      }
+      checkoutForm.className = 'checkout-panel open';
+      bagStatus.textContent = '';
+    };
+    checkoutForm.onsubmit = function(e) {
+      e.preventDefault();
+      var email = document.getElementById('checkoutEmail').value.trim();
+      bag = {};
+      renderBag();
+      checkoutForm.reset();
+      checkoutForm.className = 'checkout-panel';
+      bagStatus.textContent = 'Demo order recorded for ' + email + ' (no real charge).';
+    };
+    renderBag();
+  </script>
+</body>
+</html>
