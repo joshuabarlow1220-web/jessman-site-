@@ -32,20 +32,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 28px;
+      padding: 14px 28px;
       background: var(--cream);
       border-bottom: 1px solid var(--line);
     }
     .brand {
-      letter-spacing: 0.18em;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
       cursor: pointer;
       background: none;
       border: none;
       padding: 0;
-      font-family: inherit;
+    }
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
     .header-actions {
       display: flex;
@@ -94,7 +97,13 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .home-hero h1, .page-head h1 {
+    .hero-wordmark {
+      width: min(440px, 100%);
+      height: auto;
+      display: block;
+      margin: 10px 0 14px;
+    }
+    .page-head h1 {
       margin: 8px 0 12px;
       font-weight: 400;
       font-size: clamp(2.1rem, 4.2vw, 3.1rem);
@@ -303,13 +312,12 @@
       border-bottom: 1px solid var(--line);
       padding-bottom: 14px;
       margin-bottom: 18px;
+      gap: 12px;
     }
-    .popup-head h2 {
-      margin: 0;
-      font-weight: 400;
-      font-size: 1.25rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .popup-logo {
+      height: 36px;
+      width: auto;
+      display: block;
     }
     .close-btn {
       border: 1px solid var(--slate-dark);
@@ -487,7 +495,9 @@
 </head>
 <body>
   <header>
-    <button class="brand" type="button" data-page="home">Jessman Sterling</button>
+    <button class="brand" type="button" data-page="home" aria-label="Jessman Sterling Home">
+      <img class="brand-logo" src="jessman-sterling-wordmark.png" alt="Jessman Sterling" />
+    </button>
     <div class="header-actions">
       <button class="bag-btn" id="openBag" type="button">Bag (<span id="bagCount">0</span>)</button>
       <button class="menu-btn" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="menuPopup">Menu</button>
@@ -500,7 +510,7 @@
       <div class="home-hero">
         <div>
           <span class="eyebrow">Official Home</span>
-          <h1>Jessman Sterling</h1>
+          <img class="hero-wordmark" src="jessman-sterling-wordmark.png" alt="Jessman Sterling handwritten wordmark logo" />
           <p class="lead">
             <em>Jessman Sterling</em> (June 10, 2022) &middot; <em>Second Guessing</em> (October 20, 2023).
           </p>
@@ -661,10 +671,17 @@
           <h1>Press &amp; Imprint</h1>
         </div>
       </div>
-      <div class="info-card">
-        <span class="eyebrow">Imprint</span>
-        <h2>Signal Records / Columbia Records</h2>
-        <p>For press, radio, and licensing inquiries, please contact the Signal Records publicity desk.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="eyebrow">Imprint</span>
+          <h2>Signal Records / Columbia Records</h2>
+          <p>For press, radio, and licensing inquiries, please contact the Signal Records publicity desk.</p>
+        </div>
+        <div class="info-card">
+          <span class="eyebrow">Era Notes</span>
+          <h2>Fiona Era Archive</h2>
+          <p>Planning notes and visual treatments for Disc 1 (Standard) and Disc 2 (Deluxe) are tracked separately in your planning notebook[span_0](start_span)[span_0](end_span).</p>
+        </div>
       </div>
       <button class="back-link" type="button" data-page="home">Back to Home</button>
     </section>
@@ -674,7 +691,7 @@
   <div class="popup-backdrop" id="menuPopup" role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-hidden="true">
     <div class="popup">
       <div class="popup-head">
-        <h2 id="menuTitle">Menu</h2>
+        <img class="popup-logo" id="menuTitle" src="jessman-sterling-wordmark.png" alt="Jessman Sterling Menu" />
         <button class="close-btn" id="closeMenu" type="button">Close</button>
       </div>
       <ul class="popup-list">
