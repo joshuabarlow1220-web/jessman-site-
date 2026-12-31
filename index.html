@@ -15,6 +15,7 @@
       --line: rgba(61, 72, 82, 0.16);
       --radius: 6px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -22,11 +23,14 @@
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     img { display: block; width: 100%; height: auto; }
 
+    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -52,272 +56,1056 @@
       color: var(--slate-dark);
       background: none;
       border: none;
+      padding: 0;
     }
-    .nav { display: flex; gap: 20px; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; color: var(--slate); }
-    .header-actions { display: flex; gap: 10px; }
-    .menu-btn, .bag-btn {
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .nav a:hover { color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .promo-btn, .menu-btn {
+      background: transparent;
+      color: var(--slate-dark);
+      border: 1px solid var(--slate);
       border-radius: 999px;
-      padding: 8px 15px;
+      padding: 8px 14px;
       font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .menu-btn { background: transparent; color: var(--slate-dark); border: 1px solid var(--slate); }
-    .bag-btn { background: var(--slate); color: #F4EFE6; border: none; }
+    .promo-btn:hover, .menu-btn:hover { background: rgba(61, 72, 82, 0.08); }
+    .bag-btn {
+      background: var(--slate);
+      color: #F4EFE6;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bag-btn:hover { background: var(--slate-dark); }
 
+    /* Marquee Ticker */
     .ticker {
       background: var(--slate-dark);
       color: #F4EFE6;
-      padding: 9px 24px;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .section { max-width: 1180px; margin: 0 auto; padding: 48px 24px; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 36px;
-      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
       border-bottom: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: 0.95; color: var(--slate-dark); margin: 10px 0 14px; }
-    .hero-sub { color: var(--muted); max-width: 48ch; margin-bottom: 22px; }
-    .hero-media { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .hero-media img { aspect-ratio: 1 / 1; object-fit: cover; }
+    .ticker-track {
+      display: inline-flex;
+      gap: 40px;
+      padding: 9px 0;
+      animation: marquee 28s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
 
+    /* Background Crops */
+    .crop-hero-bg {
+      background:
+        linear-gradient(90deg, rgba(244, 239, 230, 0.94) 0%, rgba(244, 239, 230, 0.78) 56%, rgba(244, 239, 230, 0.92) 100%),
+        url("fiona-tour-bg.jpeg") 86% 42% / 260% no-repeat;
+    }
+    .crop-store-bg {
+      background:
+        linear-gradient(180deg, rgba(250, 247, 242, 0.92) 0%, rgba(244, 239, 230, 0.96) 100%),
+        url("fiona-tour-bg.jpeg") 28% 86% / 300% no-repeat;
+    }
+    .crop-tracklist-bg {
+      background:
+        linear-gradient(180deg, rgba(244, 239, 230, 0.94) 0%, rgba(244, 239, 230, 0.98) 100%),
+        url("fiona-tour-bg.jpeg") 78% 28% / 340% no-repeat;
+    }
+    .tour-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(244, 239, 230, 0.78) 0%, rgba(244, 239, 230, 0.93) 100%),
+        url("fiona-tour-bg.jpeg") center 68% / cover no-repeat;
+    }
+
+    /* Hero */
+    .hero-wrap { border-bottom: 1px solid var(--line); }
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 24px 52px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--slate);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 7.2vw, 5.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      color: var(--slate-dark);
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: var(--radius); padding: 11px 18px;
-      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       border: 1px solid var(--slate);
+      transition: background 0.15s ease, color 0.15s ease;
     }
     .btn-primary { background: var(--slate); color: #F4EFE6; }
-    .btn-ghost { background: var(--surface); color: var(--slate-dark); }
+    .btn-primary:hover { background: var(--slate-dark); }
+    .btn-ghost { background: rgba(250, 247, 242, 0.8); color: var(--slate-dark); }
+    .btn-ghost:hover { background: rgba(61, 72, 82, 0.12); }
 
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    .hero-media {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(34, 38, 42, 0.12);
+    }
+    .hero-media img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+    /* Sections */
+    .section-band { border-bottom: 1px solid var(--line); }
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      color: var(--slate-dark);
+    }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Store Strip & Filters */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
-      background: var(--surface); color: var(--slate); border: 1px solid var(--line);
-      border-radius: 999px; padding: 7px 14px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      background: rgba(250, 247, 242, 0.86);
+      color: var(--slate);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
-    .filter-btn.active { background: var(--slate); color: #F4EFE6; border-color: var(--slate); }
+    .filter-btn.active {
+      background: var(--slate);
+      color: #F4EFE6;
+      border-color: var(--slate);
+    }
+    .store-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .strip-cell {
+      background: rgba(250, 247, 242, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .strip-cell strong { color: var(--slate-dark); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    /* Store Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
     .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; display: flex; flex-direction: column;
+      background: rgba(250, 247, 242, 0.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .card img { aspect-ratio: 1 / 1; object-fit: cover; background: #E8E1D5; }
-    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
-    .card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
-    .card-price { font-weight: 700; color: var(--slate-dark); }
-    .card-blurb { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 38, 42, 0.08);
+    }
+    .card-img { aspect-ratio: 1 / 1; object-fit: cover; background: #E8E1D5; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .card h3 { font-size: 1.04rem; color: var(--ink); }
+    .card-price { font-size: 0.95rem; font-weight: 700; color: var(--slate-dark); margin-bottom: 8px; }
     .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card-actions .btn { padding: 9px 10px; font-size: 0.72rem; }
 
+    /* Tracklist */
+    .track-box {
+      background: rgba(250, 247, 242, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .track-box h3 { font-size: 1.1rem; color: var(--slate-dark); margin-bottom: 14px; }
+    .track-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+    .track-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .track-num { color: var(--muted); margin-right: 10px; font-variant-numeric: tabular-nums; }
+    .track-len { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Scribble Underlines & Margin Notes */
+    .scribble-wrap { position: relative; display: inline-block; }
+    .scribble-svg {
+      position: absolute;
+      left: -2%;
+      bottom: -8px;
+      width: 104%;
+      height: 16px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .scribble-path {
+      fill: none;
+      stroke: var(--slate);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.75s ease;
+    }
+    .scribble-wrap.is-scribbled .scribble-path { stroke-dashoffset: 0; }
+
+    .write-scribble {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-dark);
+      cursor: pointer;
+    }
+    .write-scribble__word { position: relative; z-index: 1; }
+    .write-scribble__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .write-scribble__stroke {
+      fill: none;
+      stroke: rgba(61, 72, 82, 0.45);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.7s ease;
+    }
+    .write-scribble__stroke--delay { transition-delay: 0.18s; }
+    .write-scribble.is-writing .write-scribble__stroke { stroke-dashoffset: 0; }
+
+    .scribble-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .scribble-note {
+      background: rgba(250, 247, 242, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .scribble-note-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+    .scribble-copy {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    /* Tour Cards */
+    .tour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .tour-card {
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .tour-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--slate-dark); margin: 8px 0; }
+    .tour-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Modals & Bag Drawer */
     .overlay {
-      position: fixed; inset: 0; background: rgba(34, 38, 42, 0.62);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 80;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 38, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
     }
     .overlay.open { display: flex; }
     .modal {
-      background: var(--surface); width: min(720px, 100%); max-height: 88vh; overflow-y: auto;
-      border-radius: var(--radius); border: 1px solid var(--line); padding: 24px;
+      background: var(--surface);
+      color: var(--ink);
+      width: min(760px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 28px;
     }
-    .modal-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; margin-top: 14px; }
-    .close-btn { background: transparent; border: 1px solid var(--line); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .modal-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; }
+    .modal-grid img { border-radius: var(--radius); border: 1px solid var(--line); }
+    .modal-blurb { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .modal-list { margin: 10px 0 18px 18px; color: var(--muted); font-size: 0.92rem; }
+    .modal-tracks { columns: 2; column-gap: 20px; margin: 10px 0 20px 18px; font-size: 0.88rem; }
+    .promo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .menu-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .menu-links a {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-weight: 600;
+    }
 
     .drawer-overlay {
-      position: fixed; inset: 0; background: rgba(34, 38, 42, 0.55);
-      display: none; justify-content: flex-end; z-index: 90;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 38, 42, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 90;
     }
     .drawer-overlay.open { display: flex; }
-    .drawer { background: var(--surface); width: min(390px, 100%); height: 100%; padding: 22px; display: flex; flex-direction: column; }
-    .drawer-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
-    .bag-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .bag-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
-    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 0.82rem; color: var(--muted); }
-
-    @media (max-width: 860px) {
-      .hero, .grid-3, .modal-grid { grid-template-columns: 1fr; }
-      .nav { display: none; }
+    .drawer {
+      background: var(--surface);
+      width: min(400px, 100%);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border-left: 1px solid var(--line);
     }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 18px 0; display: flex; flex-direction: column; gap: 14px; }
+    .bag-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .bag-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+    .bag-remove { background: none; border: none; color: var(--muted); font-size: 0.78rem; text-decoration: underline; }
+    .drawer-foot { border-top: 1px solid var(--line); padding-top: 16px; }
+    .subtotal-row { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 12px; }
+    .checkout-panel { display: none; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .checkout-panel.open { display: flex; }
+    .checkout-panel input {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-family: inherit;
+    }
+    .bag-status { margin-top: 10px; font-size: 0.82rem; color: var(--slate-dark); min-height: 1.2em; }
+
+    footer {
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .hero-media, .card, .card-img, .reveal, .overlay.open .modal,
+      .scribble-path, .write-scribble__stroke {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tour-grid, .modal-grid, .scribble-notes-grid, .track-list { grid-template-columns: 1fr; }
+      .modal-tracks { columns: 1; }
+    }
+    @media (max-width: 720px) { .store-strip { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } .nav { display: none; } }
   </style>
 </head>
 <body>
+
   <header class="site-header">
     <div class="header-inner">
       <button type="button" class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">Jessman Sterling</button>
       <nav class="nav">
         <a href="#home">Fiona</a>
         <a href="#store">Store</a>
+        <a href="#tracklist">Tracklist</a>
+        <a href="#tour">Tour</a>
       </nav>
       <div class="header-actions">
+        <button class="promo-btn" id="openPromoBtn" type="button">Drop Info</button>
         <button class="menu-btn" id="openMenuBtn" type="button">Menu</button>
         <button class="bag-btn" id="openBagBtn" type="button">Bag (<span id="bagCount">0</span>)</button>
       </div>
     </div>
   </header>
 
-  <div class="ticker">Fiona — June 21, 2024 &bull; avidazen — April 26, 2024 &bull; Signal Records / Columbia Records</div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Fiona &bull; June 21, 2024</span>
+      <span>avidazen (Lead Single) &bull; April 26, 2024</span>
+      <span>Limited 7&quot; Splatter Vinyl &bull; Bone Photo Hoodie</span>
+      <span>Signal Records / Columbia Records</span>
+      <span>Fiona &bull; June 21, 2024</span>
+      <span>avidazen (Lead Single) &bull; April 26, 2024</span>
+      <span>Limited 7&quot; Splatter Vinyl &bull; Bone Photo Hoodie</span>
+      <span>Signal Records / Columbia Records</span>
+    </div>
+  </div>
 
   <main>
-    <section id="home" class="section hero">
-      <div>
-        <div class="card-tag">Studio Album &bull; 2024</div>
-        <h1>FIONA</h1>
-        <p class="hero-sub">Jessman Sterling's 2024 album, led by <strong>avidazen</strong>, paired with vinyl pressings and physical editions.</p>
-        <a href="#store" class="btn btn-primary">Shop Editions</a>
-      </div>
-      <div class="hero-media">
-        <img src="second-album.jpeg" alt="Jessman Sterling — Fiona cover" />
-      </div>
-    </section>
-
-    <section id="store" class="section">
-      <div class="section-head">
+    <div class="hero-wrap crop-hero-bg">
+      <section id="home" class="hero">
         <div>
-          <h2>Official Store</h2>
-          <p>Filter by era or format, or open any edition to inspect contents.</p>
+          <div class="hero-eyebrow-row">
+            <span class="eyebrow">Fiona &bull; June 21, 2024</span>
+            <span class="write-scribble" data-write-scribble="avidazen"></span>
+          </div>
+          <h1>FIONA</h1>
+          <p class="hero-sub">
+            The 2024 studio album from Jessman Sterling. Featuring the lead single <strong>avidazen</strong>, limited splatter 7&quot; vinyl, heavyweight bone hoodie, and standard LP pressing.
+          </p>
+          <div class="hero-actions">
+            <a href="#store" class="btn btn-primary">Shop Fiona Era</a>
+            <a href="#tracklist" class="btn btn-ghost">View Tracklist</a>
+          </div>
         </div>
-        <div class="filters" id="filterBar">
-          <button class="filter-btn active" data-filter="all" type="button">All</button>
-          <button class="filter-btn" data-filter="fiona" type="button">Fiona Era</button>
-          <button class="filter-btn" data-filter="vinyl" type="button">Vinyl</button>
-          <button class="filter-btn" data-filter="merch" type="button">Merch</button>
+        <div class="hero-media">
+          <img src="second-album.jpeg" alt="Jessman Sterling — Fiona album cover" />
         </div>
-      </div>
-      <div class="grid-3" id="storeGrid"></div>
-    </section>
+      </section>
+    </div>
+
+    <div class="section-band crop-store-bg">
+      <section id="store" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Official Store</h2>
+            <p>Fiona era exclusives first, followed by catalog pressings.</p>
+          </div>
+          <div class="filters" id="filterBar">
+            <button class="filter-btn active" data-filter="all" type="button">All (7)</button>
+            <button class="filter-btn" data-filter="fiona" type="button">Fiona Era (3)</button>
+            <button class="filter-btn" data-filter="vinyl" type="button">Vinyl (5)</button>
+            <button class="filter-btn" data-filter="merch" type="button">Merch (1)</button>
+            <button class="filter-btn" data-filter="cd" type="button">CD (1)</button>
+          </div>
+        </div>
+        <div class="store-strip" aria-label="Store activity">
+          <div class="strip-cell"><span>Presale</span><span class="write-scribble" data-write-scribble="Apr 26"></span></div>
+          <div class="strip-cell"><span>Vinyl Run</span><span class="write-scribble" data-write-scribble="180g &amp; SPLTTR"></span></div>
+          <div class="strip-cell"><span>Last Viewed</span><strong id="lastViewedLabel">None</strong></div>
+        </div>
+        <div class="grid-3" id="storeGrid"></div>
+      </section>
+    </div>
+
+    <div class="section-band crop-tracklist-bg">
+      <section id="tracklist" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Fiona — Tracklist</h2>
+            <p>Standard Edition (12 tracks) &bull; June 21, 2024.</p>
+          </div>
+        </div>
+        <div class="track-box">
+          <h3>Standard Edition</h3>
+          <ol class="track-list" id="disc1List"></ol>
+        </div>
+
+        <div class="scribble-notes-grid" aria-label="Scribbled era notes">
+          <article class="scribble-note">
+            <span class="scribble-note-label">Margin Note 01 &bull; Tape Log</span>
+            <p class="scribble-copy">
+              kept rewriting the bridge on the back of a receipt after midnight because the clean take sounded too polite for what actually happened on the highway, so we left the room noise in, let the guitar ring past the bar line, and stacked the harmonies until it felt like a memory you cannot quite argue down.
+            </p>
+          </article>
+          <article class="scribble-note">
+            <span class="scribble-note-label">Margin Note 02 &bull; Sleeve Scratch</span>
+            <p class="scribble-copy">
+              promised myself no more tour detours and no more late calls from payphones that do not work anymore, yet every chorus circles right back to the same diner booth and the same quiet confession that you never really finish growing up just because the record comes out.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-band tour-section">
+      <section id="tour" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Tour &amp; Live</h2>
+            <p>Preview routing notes for the 2024 Fiona rollout.</p>
+          </div>
+        </div>
+        <div class="tour-grid">
+          <div class="tour-card">
+            <span class="eyebrow">Routing</span>
+            <h3>Fiona Era Dates <span class="write-scribble" data-write-scribble="HOLD"></span></h3>
+            <p>Staging schedule supporting <strong>avidazen</strong> (April 26, 2024) and the June 21, 2024 LP cycle. Official city holds and ticket links post here at launch.</p>
+          </div>
+          <div class="tour-card">
+            <span class="eyebrow">Archive</span>
+            <h3>Signal Records / Columbia Records</h3>
+            <p>Physical pressing allocations and box-office alerts are coordinated through the official preview build.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>&copy; 2024 Jessman Sterling &bull; Signal Records / Columbia Records</footer>
+  <footer>
+    &copy; 2024 Jessman Sterling &bull; Signal Records / Columbia Records &bull; Official Store Preview
+  </footer>
 
-  <div class="overlay" id="menuOverlay" aria-hidden="true">
-    <div class="modal" style="max-width:380px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <strong>Menu</strong>
-        <button class="close-btn" id="closeMenuBtn" type="button">&times;</button>
+  <!-- Fiona Drop Pop-Up -->
+  <div class="overlay" id="promoOverlay" aria-hidden="true">
+    <div class="modal" style="max-width:460px;" role="dialog" aria-modal="true" aria-labelledby="promoHeading">
+      <div class="modal-head">
+        <div>
+          <div class="card-tag">Era Dispatch &bull; Fiona</div>
+          <h3 id="promoHeading" style="font-size:1.4rem;">avidazen &amp; 7&quot; Splatter</h3>
+        </div>
+        <button class="close-btn" id="closePromoBtn" type="button" aria-label="Close pop-up">&times;</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <a class="btn btn-ghost" href="#home" onclick="closeMenu()">Fiona Hero</a>
-        <a class="btn btn-ghost" href="#store" onclick="closeMenu()">Official Store</a>
+      <img src="avidazen-7inch-splatter.jpeg" alt="avidazen 7-inch splatter vinyl" style="border-radius:var(--radius);border:1px solid var(--line);margin-bottom:14px;" />
+      <p class="modal-blurb">
+        Lead single <strong>avidazen</strong> (April 26, 2024) arrives ahead of the <em>Fiona</em> LP (June 21, 2024). Bundle alerts and pressing checks stay in your local bag.
+      </p>
+      <div class="promo-actions">
+        <a href="#store" class="btn btn-primary" id="promoShopBtn">Jump to Fiona Store</a>
+        <button class="btn btn-ghost" id="dismissPromoBtn" type="button">Dismiss</button>
       </div>
     </div>
   </div>
 
+  <!-- Menu Modal -->
+  <div class="overlay" id="menuOverlay" aria-hidden="true">
+    <div class="modal" style="max-width:420px;" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div class="card-tag">Navigation</div>
+          <h3 style="font-size:1.35rem;">Menu</h3>
+        </div>
+        <button class="close-btn" id="closeMenuBtn" type="button" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="menu-links" id="menuLinks">
+        <li><a href="#home">Fiona Hero <span>01</span></a></li>
+        <li><a href="#store">Official Store <span>02</span></a></li>
+        <li><a href="#tracklist">Tracklist (12) <span>03</span></a></li>
+        <li><a href="#tour">Tour &amp; Live <span>04</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- What's Inside Modal -->
   <div class="overlay" id="editionOverlay" aria-hidden="true">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
         <div>
           <div class="card-tag" id="modTag"></div>
-          <h3 id="modTitle"></h3>
-          <div class="card-price" id="modPrice"></div>
+          <h3 id="modTitle" style="font-size:1.5rem;"></h3>
+          <div class="card-price" id="modPrice" style="margin-top:4px;margin-bottom:0;"></div>
         </div>
-        <button class="close-btn" id="closeModalBtn" type="button">&times;</button>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-grid">
         <img id="modImg" src="" alt="" />
         <div>
-          <p class="card-blurb" id="modBlurb"></p>
-          <strong>What's Inside</strong>
-          <ul id="modIncludes" style="margin:8px 0 16px 18px;color:var(--muted);"></ul>
+          <strong>What&rsquo;s Inside</strong>
+          <ul class="modal-list" id="modIncludes"></ul>
+          <strong id="modTrackLabel">Tracklist</strong>
+          <ol class="modal-tracks" id="modTracks"></ol>
           <button class="btn btn-primary" id="modAddBtn" type="button" style="width:100%;">Add to Bag</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Shopping Bag Drawer -->
   <div class="drawer-overlay" id="bagOverlay" aria-hidden="true">
-    <div class="drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Your Bag</strong>
-        <button class="close-btn" id="closeBagBtn" type="button">&times;</button>
+    <div class="drawer" role="dialog" aria-modal="true">
+      <div class="modal-head" style="margin-bottom:0;">
+        <h3>Your Bag</h3>
+        <button class="close-btn" id="closeBagBtn" type="button" aria-label="Close bag">&times;</button>
       </div>
       <div class="drawer-items" id="bagItems"></div>
-      <div style="border-top:1px solid var(--line);padding-top:14px;">
-        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px;">
+      <div class="drawer-foot">
+        <div class="subtotal-row">
           <span>Subtotal</span>
           <span id="bagSubtotal">$0.00</span>
         </div>
-        <button class="btn btn-primary" id="clearBagBtn" type="button" style="width:100%;">Clear Bag</button>
+        <button class="btn btn-primary" id="startCheckoutBtn" type="button" style="width:100%;">Checkout</button>
+        <form class="checkout-panel" id="checkoutForm">
+          <input type="email" id="checkoutEmail" placeholder="Email for demo receipt" required />
+          <input type="text" id="checkoutZip" placeholder="Postal / ZIP code" required />
+          <button class="btn btn-primary" type="submit" style="width:100%;">Confirm Demo Order</button>
+        </form>
+        <div class="bag-status" id="bagStatus" aria-live="polite"></div>
       </div>
     </div>
   </div>
 
   <script>
-    var EDITIONS = [
-      { id: "fiona-lp", title: "Fiona — Standard Black LP", tag: "Fiona Era • Vinyl", cats: ["fiona", "vinyl"], price: 32, img: "fiona-vinyl-black-set.jpeg", blurb: "180g heavyweight black pressing for the June 21, 2024 release.", includes: ["180g black LP", "Printed lyric inner sleeve"] },
-      { id: "avidazen-7in", title: "avidazen — Limited 7\" Splatter", tag: "Lead Single • Vinyl", cats: ["fiona", "vinyl"], price: 18, img: "avidazen-7inch-splatter.jpeg", blurb: "Collector 7-inch for the April 26, 2024 lead single.", includes: ["Splatter 7\" disc", "Numbered sleeve"] },
-      { id: "fiona-hoodie", title: "Fiona — Photo Box Hoodie", tag: "Fiona Era • Merch", cats: ["fiona", "merch"], price: 68, img: "fiona-merch-hoodie-bone.jpeg", blurb: "Heavyweight bone fleece with monochrome session frame.", includes: ["Bone pullover hoodie", "Woven neck tag"] },
-      { id: "lp1-black", title: "Jessman Sterling — Debut LP", tag: "Catalog • Vinyl", cats: ["vinyl"], price: 30, img: "81b1877d.jpeg", blurb: "June 10, 2022 debut studio album on black vinyl.", includes: ["12-track LP", "Credit insert"] },
-      { id: "ep1-smoke", title: "Second Guessing — EP", tag: "Catalog • Vinyl", cats: ["vinyl"], price: 24, img: "a88b0193.jpeg", blurb: "October 20, 2023 EP on translucent smoke wax.", includes: ["6-track 12\" EP", "Inner sleeve"] },
-      { id: "archive-2xlp", title: "Archive — 2xLP Gatefold", tag: "Catalog • Vinyl", cats: ["vinyl"], price: 46, img: "2xlp-deluxe-gatefold.jpeg", blurb: "Gatefold pairing early catalog pressings.", includes: ["2xLP gatefold jacket", "Archive notes"] }
+    var FIONA_DISC_1 = [
+      { t: "treason (intro)", l: "1:58" },
+      { t: "Bad Thing", l: "3:22" },
+      { t: "Sailor Moon", l: "3:18" },
+      { t: "avidazen", l: "3:36" },
+      { t: "Dog Years", l: "4:18" },
+      { t: "Kiss Me, Connell", l: "3:26" },
+      { t: "Good Morning, Mike", l: "3:31" },
+      { t: "Chain Reaction", l: "3:14" },
+      { t: "Roll Away My Stone", l: "4:09" },
+      { t: "Sunset Tower / You", l: "4:24" },
+      { t: "Fiona", l: "3:56" },
+      { t: "Cleats / Yes Ma'am", l: "4:02" }
     ];
 
+    var LP1_TRACKS = [
+      "Dinner & a Movie", "The Lucky Star", "I Like to Pretend", "Done with the Day",
+      "Same Old Song", "Head of the Love Club", "Take You Down", "Full Moon",
+      "Paris, Country", "My First Year as Batman", "Million Times Over", "Paige & Poynt"
+    ];
+
+    var EP1_TRACKS = [
+      "Too Close to Call", "Second Guessing", "Drive Slow", "Overthinker", "hush", "Last Word"
+    ];
+
+    var EDITIONS = [
+      {
+        id: "fiona-lp-black",
+        title: "Fiona — Standard Black LP",
+        tag: "Fiona Era • Vinyl",
+        badge: "Featured",
+        categories: ["fiona", "vinyl"],
+        price: 32,
+        img: "fiona-vinyl-black-set.jpeg",
+        includes: [
+          "180g heavyweight black vinyl LP",
+          "Matte printed inner sleeve with full lyrics",
+          "High-contrast B&W cover & street-light back cover"
+        ],
+        tracks: FIONA_DISC_1.map(function (x) { return x.t; })
+      },
+      {
+        id: "avidazen-7in",
+        title: "avidazen — Limited 7\" Splatter Vinyl",
+        tag: "Fiona Lead Single • 7\" Vinyl",
+        badge: "7\" Single",
+        categories: ["fiona", "vinyl"],
+        price: 18,
+        img: "avidazen-7inch-splatter.jpeg",
+        includes: [
+          "Clear & black splatter 7\" single",
+          "Side A: avidazen (3:36)",
+          "Numbered hype-sticker jacket"
+        ],
+        tracks: ["avidazen"]
+      },
+      {
+        id: "fiona-hoodie-bone",
+        title: "Fiona — Photo Box Hoodie (Bone)",
+        tag: "Fiona Era • Merch",
+        badge: "Hoodie",
+        categories: ["fiona", "merch"],
+        price: 68,
+        img: "fiona-merch-hoodie-bone.jpeg",
+        includes: [
+          "Heavyweight bone fleece pullover",
+          "Screen-printed B&W portrait box graphic",
+          "Custom woven Jessman Sterling / Fiona neck tag"
+        ],
+        tracks: []
+      },
+      {
+        id: "2xlp-deluxe",
+        title: "Jessman Sterling + Second Guessing — 2xLP Gatefold",
+        tag: "Catalog • 2xLP Vinyl",
+        badge: "2xLP Gatefold",
+        categories: ["vinyl"],
+        price: 46,
+        img: "2xlp-deluxe-gatefold.jpeg",
+        includes: [
+          "2xLP gatefold combining debut album + EP",
+          "Classic black LP + translucent smoke LP",
+          "Full-bleed flash photography gatefold jacket"
+        ],
+        tracks: LP1_TRACKS.concat(EP1_TRACKS)
+      },
+      {
+        id: "lp1-black",
+        title: "Jessman Sterling — Debut LP (Black)",
+        tag: "Catalog • Vinyl",
+        badge: "Debut LP",
+        categories: ["vinyl"],
+        price: 30,
+        img: "81b1877d.jpeg",
+        includes: ["Standard black vinyl LP", "12-track debut studio album"],
+        tracks: LP1_TRACKS
+      },
+      {
+        id: "ep1-smoke",
+        title: "Second Guessing — EP (Translucent Smoke)",
+        tag: "Catalog • Vinyl EP",
+        badge: "EP",
+        categories: ["vinyl"],
+        price: 24,
+        img: "a88b0193.jpeg",
+        includes: ["Translucent smoke 12\" EP", "6 tracks recorded at Arlyn Studios"],
+        tracks: EP1_TRACKS
+      },
+      {
+        id: "lp1-cd",
+        title: "Jessman Sterling — Jewel Case CD",
+        tag: "Catalog • CD",
+        badge: "CD",
+        categories: ["cd"],
+        price: 15,
+        img: "cd-lp-porch.jpeg",
+        includes: ["Clear jewel case CD", "Porch acoustic cover booklet"],
+        tracks: LP1_TRACKS
+      }
+    ];
+
+    var STORAGE_KEY = "jessman_fiona_bag_v1";
+    var PROMO_KEY = "jessman_fiona_promo_dismissed_v1";
     var bag = [];
-    var activeId = null;
+    try { bag = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { bag = []; }
+    var activeModalId = null;
+
+    function escapeText(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function saveBag() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (e) {}
+    }
+
+    function renderTracklist() {
+      document.getElementById("disc1List").innerHTML = FIONA_DISC_1.map(function (tr, i) {
+        return '<li><span><span class="track-num">' + (i + 1) + '</span>' + escapeText(tr.t) + '</span><span class="track-len">' + escapeText(tr.l) + '</span></li>';
+      }).join("");
+    }
 
     function renderStore(filter) {
-      var list = EDITIONS.filter(function (x) { return filter === "all" || x.cats.indexOf(filter) !== -1; });
-      document.getElementById("storeGrid").innerHTML = list.map(function (item) {
+      var grid = document.getElementById("storeGrid");
+      var list = EDITIONS.filter(function (item) {
+        return filter === "all" || item.categories.indexOf(filter) !== -1;
+      });
+      grid.innerHTML = list.map(function (item) {
         return '<article class="card">' +
-          '<img src="' + item.img + '" alt="' + item.title + '" />' +
+          '<img class="card-img" src="' + escapeText(item.img) + '" alt="' + escapeText(item.title) + '" />' +
           '<div class="card-body">' +
-            '<div class="card-tag">' + item.tag + '</div>' +
-            '<h3>' + item.title + '</h3>' +
+            '<div class="card-tag">' + escapeText(item.tag) + '</div>' +
+            '<h3>' + escapeText(item.title) + '</h3>' +
             '<div class="card-price">$' + item.price.toFixed(2) + '</div>' +
-            '<p class="card-blurb">' + item.blurb + '</p>' +
             '<div class="card-actions">' +
-              '<button class="btn btn-ghost" type="button" onclick="openModal(\'' + item.id + '\')">What\'s Inside</button>' +
-              '<button class="btn btn-primary" type="button" onclick="addToBag(\'' + item.id + '\')">Add to Bag</button>' +
+              '<button class="btn btn-ghost" type="button" data-open="' + escapeText(item.id) + '">What\'s Inside</button>' +
+              '<button class="btn btn-primary" type="button" data-add="' + escapeText(item.id) + '">Add to Bag</button>' +
             '</div>' +
           '</div>' +
         '</article>';
       }).join("");
+
+      grid.querySelectorAll("[data-open]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openModal(btn.getAttribute("data-open")); });
+      });
+      grid.querySelectorAll("[data-add]").forEach(function (btn) {
+        btn.addEventListener("click", function () { addToBag(btn.getAttribute("data-add")); });
+      });
     }
 
-    window.openModal = function (id) {
+    function openModal(id) {
       var item = EDITIONS.find(function (x) { return x.id === id; });
       if (!item) return;
-      activeId = id;
+      activeModalId = id;
+      document.getElementById("lastViewedLabel").textContent = item.badge;
       document.getElementById("modTag").textContent = item.tag;
       document.getElementById("modTitle").textContent = item.title;
       document.getElementById("modPrice").textContent = "$" + item.price.toFixed(2);
       document.getElementById("modImg").src = item.img;
-      document.getElementById("modBlurb").textContent = item.blurb;
-      document.getElementById("modIncludes").innerHTML = item.includes.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      document.getElementById("modImg").alt = item.title;
+      document.getElementById("modIncludes").innerHTML = item.includes.map(function (line) {
+        return "<li>" + escapeText(line) + "</li>";
+      }).join("");
+      var tracksEl = document.getElementById("modTracks");
+      var labelEl = document.getElementById("modTrackLabel");
+      if (item.tracks.length) {
+        labelEl.style.display = "block";
+        tracksEl.style.display = "block";
+        tracksEl.innerHTML = item.tracks.map(function (t) { return "<li>" + escapeText(t) + "</li>"; }).join("");
+      } else {
+        labelEl.style.display = "none";
+        tracksEl.style.display = "none";
+        tracksEl.innerHTML = "";
+      }
       document.getElementById("editionOverlay").classList.add("open");
-    };
+      document.getElementById("editionOverlay").setAttribute("aria-hidden", "false");
+    }
 
-    function closeModal() { document.getElementById("editionOverlay").classList.remove("open"); }
-    function closeMenu() { document.getElementById("menuOverlay").classList.remove("open"); }
-    function openBag() { document.getElementById("bagOverlay").classList.add("open"); }
-    function closeBag() { document.getElementById("bagOverlay").classList.remove("open"); }
+    function closeModal() {
+      document.getElementById("editionOverlay").classList.remove("open");
+      document.getElementById("editionOverlay").setAttribute("aria-hidden", "true");
+    }
 
-    window.addToBag = function (id) {
+    var promoOverlay = document.getElementById("promoOverlay");
+    function openPromo() {
+      promoOverlay.classList.add("open");
+      promoOverlay.setAttribute("aria-hidden", "false");
+    }
+    function closePromo(persist) {
+      promoOverlay.classList.remove("open");
+      promoOverlay.setAttribute("aria-hidden", "true");
+      if (persist) {
+        try { sessionStorage.setItem(PROMO_KEY, "1"); } catch (e) {}
+      }
+    }
+
+    function addToBag(id) {
       var item = EDITIONS.find(function (x) { return x.id === id; });
       if (!item) return;
-      bag.push(item);
+      bag.push(item.id);
+      document.getElementById("bagStatus").textContent = "";
+      saveBag();
       renderBag();
       openBag();
-    };
+    }
+
+    function removeFromBag(index) {
+      bag.splice(index, 1);
+      saveBag();
+      renderBag();
+    }
 
     function renderBag() {
       document.getElementById("bagCount").textContent = bag.length;
+      var container = document.getElementById("bagItems");
+      if (!bag.length) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.92rem;">Your bag is empty.</p>';
+        document.getElementById("bagSubtotal").textContent = "$0.00";
+        return;
+      }
       var total = 0;
-      document.getElementById("bagItems").innerHTML = bag.length ? bag.map(function (item, idx) {
+      container.innerHTML = bag.map(function (id, i) {
+        var item = EDITIONS.find(function (x) { return x.id === id; });
+        if (!item) return "";
         total += item.price;
         return '<div class="bag-item">' +
-          '<img src="' + item.img + '" alt="" />' +
-          '<div><div style="font-weight:700;font-size:0.86rem;">' + item.title + '</div><div style="color:var(--muted);font-size:0.8rem;">$' + item.price.toFixed(2) + '</div></div>' +
-          '<button class="btn btn-ghost" style="padding:6px 10px;" type="button" onclick="bag.splice(' + idx + ',1);renderBag();">×</button>' +
+          '<img src="' + escapeText(item.img) + '" alt="" />' +
+          '<div><div style="font-size:0.88rem;font-weight:700;">' + escapeText(item.title) + '</div><div style="font-size:0.82rem;color:var(--muted);">$' + item.price.toFixed(2) + '</div></div>' +
+          '<button class="bag-remove" type="button" data-rm="' + i + '">Remove</button>' +
         '</div>';
-      }).join("") : '<p style="color:var(--muted);">Your bag is empty.</p>';
+      }).join("");
       document.getElementById("bagSubtotal").textContent = "$" + total.toFixed(2);
+      container.querySelectorAll("[data-rm]").forEach(function (btn) {
+        btn.addEventListener("click", function () { removeFromBag(Number(btn.getAttribute("data-rm"))); });
+      });
     }
+
+    function openBag() {
+      document.getElementById("bagOverlay").classList.add("open");
+      document.getElementById("bagOverlay").setAttribute("aria-hidden", "false");
+    }
+    function closeBag() {
+      document.getElementById("bagOverlay").classList.remove("open");
+      document.getElementById("bagOverlay").setAttribute("aria-hidden", "true");
+      document.getElementById("checkoutForm").classList.remove("open");
+    }
+
+    function closeMenu() {
+      var menuOverlay = document.getElementById("menuOverlay");
+      menuOverlay.classList.remove("open");
+      menuOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    function wrapScribbleTargets() {
+      var targets = document.querySelectorAll(".hero h1, .section-head h2");
+      for (var i = 0; i < targets.length; i++) {
+        var el = targets[i];
+        if (el.querySelector(".scribble-svg")) continue;
+        var wrap = document.createElement("span");
+        wrap.className = "scribble-wrap";
+        while (el.firstChild) wrap.appendChild(el.firstChild);
+        wrap.insertAdjacentHTML(
+          "beforeend",
+          '<svg class="scribble-svg" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path class="scribble-path" pathLength="1" d="M4 19 C48 7, 94 25, 146 12 C184 4, 214 22, 236 14" />' +
+          '</svg>'
+        );
+        el.appendChild(wrap);
+      }
+    }
+
+    function initWriteScribbles() {
+      var nodes = document.querySelectorAll("[data-write-scribble]");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.getAttribute("data-ready") === "1") continue;
+        var word = el.getAttribute("data-write-scribble") || "";
+        el.setAttribute("data-ready", "1");
+        el.innerHTML =
+          '<span class="write-scribble__word">' + escapeText(word) + "</span>" +
+          '<svg class="write-scribble__svg" viewBox="0 0 180 54" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path class="write-scribble__stroke" pathLength="1" d="M6 38 C36 12, 68 48, 102 20 C130 6, 154 42, 174 22" />' +
+            '<path class="write-scribble__stroke write-scribble__stroke--delay" pathLength="1" d="M14 46 Q92 52 168 41" />' +
+          "</svg>";
+        el.addEventListener("click", function () {
+          this.classList.remove("is-writing");
+          void this.offsetWidth;
+          this.classList.add("is-writing");
+        });
+      }
+
+      var targets = document.querySelectorAll(".write-scribble");
+      if (!("IntersectionObserver" in window)) {
+        for (var k = 0; k < targets.length; k++) targets[k].classList.add("is-writing");
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add("is-writing");
+            io.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var t = 0; t < targets.length; t++) io.observe(targets[t]);
+    }
+
+    document.getElementById("openPromoBtn").addEventListener("click", openPromo);
+    document.getElementById("closePromoBtn").addEventListener("click", function () { closePromo(true); });
+    document.getElementById("dismissPromoBtn").addEventListener("click", function () { closePromo(true); });
+    document.getElementById("promoShopBtn").addEventListener("click", function () { closePromo(false); });
+    promoOverlay.addEventListener("click", function (e) { if (e.target === promoOverlay) closePromo(true); });
 
     document.getElementById("filterBar").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-filter]");
@@ -327,16 +1115,89 @@
       renderStore(btn.getAttribute("data-filter"));
     });
 
-    document.getElementById("openMenuBtn").onclick = function () { document.getElementById("menuOverlay").classList.add("open"); };
-    document.getElementById("closeMenuBtn").onclick = closeMenu;
-    document.getElementById("closeModalBtn").onclick = closeModal;
-    document.getElementById("modAddBtn").onclick = function () { if (activeId) { closeModal(); addToBag(activeId); } };
-    document.getElementById("openBagBtn").onclick = openBag;
-    document.getElementById("closeBagBtn").onclick = closeBag;
-    document.getElementById("clearBagBtn").onclick = function () { bag = []; renderBag(); };
+    document.getElementById("openMenuBtn").addEventListener("click", function () {
+      var menuOverlay = document.getElementById("menuOverlay");
+      menuOverlay.classList.add("open");
+      menuOverlay.setAttribute("aria-hidden", "false");
+    });
+    document.getElementById("closeMenuBtn").addEventListener("click", closeMenu);
+    document.getElementById("menuOverlay").addEventListener("click", function (e) { if (e.target === this) closeMenu(); });
+    document.getElementById("menuLinks").addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
 
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("editionOverlay").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+    document.getElementById("modAddBtn").addEventListener("click", function () {
+      if (activeModalId) { closeModal(); addToBag(activeModalId); }
+    });
+    document.getElementById("openBagBtn").addEventListener("click", openBag);
+    document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+    document.getElementById("bagOverlay").addEventListener("click", function (e) { if (e.target === this) closeBag(); });
+
+    document.getElementById("startCheckoutBtn").addEventListener("click", function () {
+      if (!bag.length) {
+        document.getElementById("bagStatus").textContent = "Add an edition before checking out.";
+        return;
+      }
+      document.getElementById("checkoutForm").classList.add("open");
+      document.getElementById("bagStatus").textContent = "";
+    });
+    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("checkoutEmail").value.trim();
+      bag = [];
+      saveBag();
+      renderBag();
+      this.reset();
+      this.classList.remove("open");
+      document.getElementById("bagStatus").textContent = "Demo order recorded for " + email + " (no real charge).";
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeModal();
+        closeBag();
+        closePromo(true);
+        closeMenu();
+      }
+    });
+
+    wrapScribbleTargets();
+    initWriteScribbles();
+    renderTracklist();
     renderStore("all");
     renderBag();
+
+    var revealTargets = document.querySelectorAll(".section, .tour-card, .track-box, .scribble-note");
+    for (var r = 0; r < revealTargets.length; r++) revealTargets[r].classList.add("reveal");
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add("is-visible");
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.12 });
+      for (var t = 0; t < revealTargets.length; t++) observer.observe(revealTargets[t]);
+
+      var scribbleEls = document.querySelectorAll(".scribble-wrap");
+      var scribbleObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add("is-scribbled");
+            scribbleObserver.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.25 });
+      for (var s = 0; s < scribbleEls.length; s++) scribbleObserver.observe(scribbleEls[s]);
+    } else {
+      for (var f = 0; f < revealTargets.length; f++) revealTargets[f].classList.add("is-visible");
+      document.querySelectorAll(".scribble-wrap").forEach(function (el) { el.classList.add("is-scribbled"); });
+    }
+
+    var alreadyDismissed = false;
+    try { alreadyDismissed = sessionStorage.getItem(PROMO_KEY) === "1"; } catch (e) {}
+    if (!alreadyDismissed) setTimeout(openPromo, 650);
   </script>
 </body>
 </html>
