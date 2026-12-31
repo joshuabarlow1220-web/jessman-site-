@@ -1,11 +1,342 @@
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jessman Sterling — FIONA</title>
   <style>
-    :root { ... }
-    /* all your CSS goes here */
-    @media (max-width: 560px) { ... }
+    :root {
+      --bg: #F4EFE6;
+      --surface: #FAF7F2;
+      --ink: #22262A;
+      --muted: #5C656E;
+      --slate: #3D4852;
+      --slate-dark: #2B333A;
+      --line: rgba(61, 72, 82, 0.16);
+      --radius: 6px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; width: 100%; height: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 239, 230, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+      background: none;
+      border: none;
+    }
+    .nav { display: flex; gap: 20px; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; color: var(--slate); }
+    .header-actions { display: flex; gap: 10px; }
+    .menu-btn, .bag-btn {
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .menu-btn { background: transparent; color: var(--slate-dark); border: 1px solid var(--slate); }
+    .bag-btn { background: var(--slate); color: #F4EFE6; border: none; }
+
+    .ticker {
+      background: var(--slate-dark);
+      color: #F4EFE6;
+      padding: 9px 24px;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .section { max-width: 1180px; margin: 0 auto; padding: 48px 24px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 36px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: 0.95; color: var(--slate-dark); margin: 10px 0 14px; }
+    .hero-sub { color: var(--muted); max-width: 48ch; margin-bottom: 22px; }
+    .hero-media { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .hero-media img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--radius); padding: 11px 18px;
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      border: 1px solid var(--slate);
+    }
+    .btn-primary { background: var(--slate); color: #F4EFE6; }
+    .btn-ghost { background: var(--surface); color: var(--slate-dark); }
+
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface); color: var(--slate); border: 1px solid var(--line);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+    }
+    .filter-btn.active { background: var(--slate); color: #F4EFE6; border-color: var(--slate); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { aspect-ratio: 1 / 1; object-fit: cover; background: #E8E1D5; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .card-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
+    .card-price { font-weight: 700; color: var(--slate-dark); }
+    .card-blurb { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(34, 38, 42, 0.62);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 80;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); width: min(720px, 100%); max-height: 88vh; overflow-y: auto;
+      border-radius: var(--radius); border: 1px solid var(--line); padding: 24px;
+    }
+    .modal-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; margin-top: 14px; }
+    .close-btn { background: transparent; border: 1px solid var(--line); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; }
+
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(34, 38, 42, 0.55);
+      display: none; justify-content: flex-end; z-index: 90;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer { background: var(--surface); width: min(390px, 100%); height: 100%; padding: 22px; display: flex; flex-direction: column; }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+    .bag-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .bag-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3, .modal-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">Jessman Sterling</button>
+      <nav class="nav">
+        <a href="#home">Fiona</a>
+        <a href="#store">Store</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-btn" id="openMenuBtn" type="button">Menu</button>
+        <button class="bag-btn" id="openBagBtn" type="button">Bag (<span id="bagCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker">Fiona — June 21, 2024 &bull; avidazen — April 26, 2024 &bull; Signal Records / Columbia Records</div>
+
+  <main>
+    <section id="home" class="section hero">
+      <div>
+        <div class="card-tag">Studio Album &bull; 2024</div>
+        <h1>FIONA</h1>
+        <p class="hero-sub">Jessman Sterling's 2024 album, led by <strong>avidazen</strong>, paired with vinyl pressings and physical editions.</p>
+        <a href="#store" class="btn btn-primary">Shop Editions</a>
+      </div>
+      <div class="hero-media">
+        <img src="second-album.jpeg" alt="Jessman Sterling — Fiona cover" />
+      </div>
+    </section>
+
+    <section id="store" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Official Store</h2>
+          <p>Filter by era or format, or open any edition to inspect contents.</p>
+        </div>
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="fiona" type="button">Fiona Era</button>
+          <button class="filter-btn" data-filter="vinyl" type="button">Vinyl</button>
+          <button class="filter-btn" data-filter="merch" type="button">Merch</button>
+        </div>
+      </div>
+      <div class="grid-3" id="storeGrid"></div>
+    </section>
+  </main>
+
+  <footer>&copy; 2024 Jessman Sterling &bull; Signal Records / Columbia Records</footer>
+
+  <div class="overlay" id="menuOverlay" aria-hidden="true">
+    <div class="modal" style="max-width:380px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <strong>Menu</strong>
+        <button class="close-btn" id="closeMenuBtn" type="button">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a class="btn btn-ghost" href="#home" onclick="closeMenu()">Fiona Hero</a>
+        <a class="btn btn-ghost" href="#store" onclick="closeMenu()">Official Store</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="editionOverlay" aria-hidden="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div class="card-tag" id="modTag"></div>
+          <h3 id="modTitle"></h3>
+          <div class="card-price" id="modPrice"></div>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button">&times;</button>
+      </div>
+      <div class="modal-grid">
+        <img id="modImg" src="" alt="" />
+        <div>
+          <p class="card-blurb" id="modBlurb"></p>
+          <strong>What's Inside</strong>
+          <ul id="modIncludes" style="margin:8px 0 16px 18px;color:var(--muted);"></ul>
+          <button class="btn btn-primary" id="modAddBtn" type="button" style="width:100%;">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="bagOverlay" aria-hidden="true">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Your Bag</strong>
+        <button class="close-btn" id="closeBagBtn" type="button">&times;</button>
+      </div>
+      <div class="drawer-items" id="bagItems"></div>
+      <div style="border-top:1px solid var(--line);padding-top:14px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px;">
+          <span>Subtotal</span>
+          <span id="bagSubtotal">$0.00</span>
+        </div>
+        <button class="btn btn-primary" id="clearBagBtn" type="button" style="width:100%;">Clear Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var EDITIONS = [
+      { id: "fiona-lp", title: "Fiona — Standard Black LP", tag: "Fiona Era • Vinyl", cats: ["fiona", "vinyl"], price: 32, img: "fiona-vinyl-black-set.jpeg", blurb: "180g heavyweight black pressing for the June 21, 2024 release.", includes: ["180g black LP", "Printed lyric inner sleeve"] },
+      { id: "avidazen-7in", title: "avidazen — Limited 7\" Splatter", tag: "Lead Single • Vinyl", cats: ["fiona", "vinyl"], price: 18, img: "avidazen-7inch-splatter.jpeg", blurb: "Collector 7-inch for the April 26, 2024 lead single.", includes: ["Splatter 7\" disc", "Numbered sleeve"] },
+      { id: "fiona-hoodie", title: "Fiona — Photo Box Hoodie", tag: "Fiona Era • Merch", cats: ["fiona", "merch"], price: 68, img: "fiona-merch-hoodie-bone.jpeg", blurb: "Heavyweight bone fleece with monochrome session frame.", includes: ["Bone pullover hoodie", "Woven neck tag"] },
+      { id: "lp1-black", title: "Jessman Sterling — Debut LP", tag: "Catalog • Vinyl", cats: ["vinyl"], price: 30, img: "81b1877d.jpeg", blurb: "June 10, 2022 debut studio album on black vinyl.", includes: ["12-track LP", "Credit insert"] },
+      { id: "ep1-smoke", title: "Second Guessing — EP", tag: "Catalog • Vinyl", cats: ["vinyl"], price: 24, img: "a88b0193.jpeg", blurb: "October 20, 2023 EP on translucent smoke wax.", includes: ["6-track 12\" EP", "Inner sleeve"] },
+      { id: "archive-2xlp", title: "Archive — 2xLP Gatefold", tag: "Catalog • Vinyl", cats: ["vinyl"], price: 46, img: "2xlp-deluxe-gatefold.jpeg", blurb: "Gatefold pairing early catalog pressings.", includes: ["2xLP gatefold jacket", "Archive notes"] }
+    ];
+
+    var bag = [];
+    var activeId = null;
+
+    function renderStore(filter) {
+      var list = EDITIONS.filter(function (x) { return filter === "all" || x.cats.indexOf(filter) !== -1; });
+      document.getElementById("storeGrid").innerHTML = list.map(function (item) {
+        return '<article class="card">' +
+          '<img src="' + item.img + '" alt="' + item.title + '" />' +
+          '<div class="card-body">' +
+            '<div class="card-tag">' + item.tag + '</div>' +
+            '<h3>' + item.title + '</h3>' +
+            '<div class="card-price">$' + item.price.toFixed(2) + '</div>' +
+            '<p class="card-blurb">' + item.blurb + '</p>' +
+            '<div class="card-actions">' +
+              '<button class="btn btn-ghost" type="button" onclick="openModal(\'' + item.id + '\')">What\'s Inside</button>' +
+              '<button class="btn btn-primary" type="button" onclick="addToBag(\'' + item.id + '\')">Add to Bag</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    }
+
+    window.openModal = function (id) {
+      var item = EDITIONS.find(function (x) { return x.id === id; });
+      if (!item) return;
+      activeId = id;
+      document.getElementById("modTag").textContent = item.tag;
+      document.getElementById("modTitle").textContent = item.title;
+      document.getElementById("modPrice").textContent = "$" + item.price.toFixed(2);
+      document.getElementById("modImg").src = item.img;
+      document.getElementById("modBlurb").textContent = item.blurb;
+      document.getElementById("modIncludes").innerHTML = item.includes.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      document.getElementById("editionOverlay").classList.add("open");
+    };
+
+    function closeModal() { document.getElementById("editionOverlay").classList.remove("open"); }
+    function closeMenu() { document.getElementById("menuOverlay").classList.remove("open"); }
+    function openBag() { document.getElementById("bagOverlay").classList.add("open"); }
+    function closeBag() { document.getElementById("bagOverlay").classList.remove("open"); }
+
+    window.addToBag = function (id) {
+      var item = EDITIONS.find(function (x) { return x.id === id; });
+      if (!item) return;
+      bag.push(item);
+      renderBag();
+      openBag();
+    };
+
+    function renderBag() {
+      document.getElementById("bagCount").textContent = bag.length;
+      var total = 0;
+      document.getElementById("bagItems").innerHTML = bag.length ? bag.map(function (item, idx) {
+        total += item.price;
+        return '<div class="bag-item">' +
+          '<img src="' + item.img + '" alt="" />' +
+          '<div><div style="font-weight:700;font-size:0.86rem;">' + item.title + '</div><div style="color:var(--muted);font-size:0.8rem;">$' + item.price.toFixed(2) + '</div></div>' +
+          '<button class="btn btn-ghost" style="padding:6px 10px;" type="button" onclick="bag.splice(' + idx + ',1);renderBag();">×</button>' +
+        '</div>';
+      }).join("") : '<p style="color:var(--muted);">Your bag is empty.</p>';
+      document.getElementById("bagSubtotal").textContent = "$" + total.toFixed(2);
+    }
+
+    document.getElementById("filterBar").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderStore(btn.getAttribute("data-filter"));
+    });
+
+    document.getElementById("openMenuBtn").onclick = function () { document.getElementById("menuOverlay").classList.add("open"); };
+    document.getElementById("closeMenuBtn").onclick = closeMenu;
+    document.getElementById("closeModalBtn").onclick = closeModal;
+    document.getElementById("modAddBtn").onclick = function () { if (activeId) { closeModal(); addToBag(activeId); } };
+    document.getElementById("openBagBtn").onclick = openBag;
+    document.getElementById("closeBagBtn").onclick = closeBag;
+    document.getElementById("clearBagBtn").onclick = function () { bag = []; renderBag(); };
+
+    renderStore("all");
+    renderBag();
+  </script>
+</body>
+</html>
