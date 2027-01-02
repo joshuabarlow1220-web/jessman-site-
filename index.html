@@ -28,6 +28,7 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.55; }
     img { display: block; width: 100%; height: auto; }
 
     /* Header */
@@ -201,9 +202,9 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
     .btn-primary { background: var(--slate); color: #F4EFE6; }
-    .btn-primary:hover { background: var(--slate-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--slate-dark); }
     .btn-ghost { background: rgba(250, 247, 242, 0.8); color: var(--slate-dark); }
-    .btn-ghost:hover { background: rgba(61, 72, 82, 0.12); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(61, 72, 82, 0.12); }
 
     .hero-media {
       background: var(--surface);
@@ -291,13 +292,33 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .card:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(34, 38, 42, 0.08);
     }
-    .card-img { aspect-ratio: 1 / 1; object-fit: cover; background: #E8E1D5; }
+    .card.is-sold-out .card-img { filter: grayscale(0.5); opacity: 0.72; }
+    .card-media { position: relative; overflow: hidden; background: #E8E1D5; }
+    .card-img { aspect-ratio: 1 / 1; object-fit: cover; }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(43, 51, 58, 0.92);
+      color: #F4EFE6;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .card-badge.sold-out {
+      background: #8B2635;
+      color: #FFFFFF;
+    }
     .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
     .card-tag {
       font-size: 0.7rem;
@@ -307,7 +328,8 @@
       color: var(--slate);
     }
     .card h3 { font-size: 1.04rem; color: var(--ink); }
-    .card-price { font-size: 0.95rem; font-weight: 700; color: var(--slate-dark); margin-bottom: 8px; }
+    .card-price { font-size: 0.95rem; font-weight: 700; color: var(--slate-dark); }
+    .card-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
     .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .card-actions .btn { padding: 9px 10px; font-size: 0.72rem; }
 
@@ -617,7 +639,7 @@
         </div>
         <div class="store-strip" aria-label="Store activity">
           <div class="strip-cell"><span>Presale</span><span class="write-scribble" data-write-scribble="Apr 26"></span></div>
-          <div class="strip-cell"><span>Vinyl Run</span><span class="write-scribble" data-write-scribble="180g &amp; SPLTTR"></span></div>
+          <div class="strip-cell"><span>Inventory</span><strong id="inventorySyncLabel">Syncing...</strong></div>
           <div class="strip-cell"><span>Last Viewed</span><strong id="lastViewedLabel">None</strong></div>
         </div>
         <div class="grid-3" id="storeGrid"></div>
@@ -736,6 +758,7 @@
       <div class="modal-grid">
         <img id="modImg" src="" alt="" />
         <div>
+          <p class="modal-blurb" id="modNote"></p>
           <strong>What&rsquo;s Inside</strong>
           <ul class="modal-list" id="modIncludes"></ul>
           <strong id="modTrackLabel">Tracklist</strong>
@@ -771,6 +794,10 @@
   </div>
 
   <script>
+    var STORE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsBPF20Y8MmV8hglpyoiaMn_G80mOXbNdhEzmEaBWkP79LJFUGO77WiD3n6ipVFOB9z3Yfq1HT6Bf0/pub?gid=886410911&single=true&output=csv";
+    var SOLD_OUT_IDS = {};
+    var currentFilter = "all";
+
     var FIONA_DISC_1 = [
       { t: "treason (intro)", l: "1:58" },
       { t: "Bad Thing", l: "3:22" },
@@ -805,6 +832,8 @@
         categories: ["fiona", "vinyl"],
         price: 32,
         img: "fiona-vinyl-black-set.jpeg",
+        note: "180g pressing",
+        soldOut: false,
         includes: [
           "180g heavyweight black vinyl LP",
           "Matte printed inner sleeve with full lyrics",
@@ -820,6 +849,8 @@
         categories: ["fiona", "vinyl"],
         price: 18,
         img: "avidazen-7inch-splatter.jpeg",
+        note: "Limited 7\" splatter pressing",
+        soldOut: false,
         includes: [
           "Clear & black splatter 7\" single",
           "Side A: avidazen (3:36)",
@@ -835,6 +866,8 @@
         categories: ["fiona", "merch"],
         price: 68,
         img: "fiona-merch-hoodie-bone.jpeg",
+        note: "Bone fleece pullover",
+        soldOut: false,
         includes: [
           "Heavyweight bone fleece pullover",
           "Screen-printed B&W portrait box graphic",
@@ -850,6 +883,8 @@
         categories: ["vinyl"],
         price: 46,
         img: "2xlp-deluxe-gatefold.jpeg",
+        note: "Debut LP + EP gatefold",
+        soldOut: false,
         includes: [
           "2xLP gatefold combining debut album + EP",
           "Classic black LP + translucent smoke LP",
@@ -865,6 +900,8 @@
         categories: ["vinyl"],
         price: 30,
         img: "81b1877d.jpeg",
+        note: "In stock",
+        soldOut: false,
         includes: ["Standard black vinyl LP", "12-track debut studio album"],
         tracks: LP1_TRACKS
       },
@@ -876,6 +913,8 @@
         categories: ["vinyl"],
         price: 24,
         img: "a88b0193.jpeg",
+        note: "In stock",
+        soldOut: false,
         includes: ["Translucent smoke 12\" EP", "6 tracks recorded at Arlyn Studios"],
         tracks: EP1_TRACKS
       },
@@ -887,6 +926,8 @@
         categories: ["cd"],
         price: 15,
         img: "cd-lp-porch.jpeg",
+        note: "In stock",
+        soldOut: false,
         includes: ["Clear jewel case CD", "Porch acoustic cover booklet"],
         tracks: LP1_TRACKS
       }
@@ -906,6 +947,116 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isSoldOutValue(val) {
+      var s = String(val || "").trim().toLowerCase();
+      return s === "sold out" || s === "sold_out" || s === "soldout" || s === "out of stock" || s === "true" || s === "0";
+    }
+
+    function splitCsvLine(line) {
+      var cols = [];
+      var cur = "";
+      var inQuotes = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          cols.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    function parseCsv(text) {
+      var lines = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter(Boolean);
+      if (!lines.length) return [];
+      var headers = splitCsvLine(lines[0]).map(function (h) { return h.toLowerCase(); });
+      var idIdx = headers.indexOf("id");
+      var statusIdx = headers.indexOf("status");
+      var noteIdx = headers.indexOf("note");
+      var titleIdx = headers.indexOf("title");
+      var tagIdx = headers.indexOf("tag");
+      var catIdx = headers.indexOf("categories");
+      var priceIdx = headers.indexOf("price");
+      var imgIdx = headers.indexOf("img");
+
+      return lines.slice(1).map(function (line) {
+        var cols = splitCsvLine(line);
+        return {
+          id: idIdx !== -1 ? cols[idIdx] : "",
+          status: statusIdx !== -1 ? cols[statusIdx] : "",
+          note: noteIdx !== -1 ? cols[noteIdx] : "",
+          title: titleIdx !== -1 ? cols[titleIdx] : "",
+          tag: tagIdx !== -1 ? cols[tagIdx] : "",
+          categories: catIdx !== -1 ? cols[catIdx] : "",
+          price: priceIdx !== -1 ? cols[priceIdx] : "",
+          img: imgIdx !== -1 ? cols[imgIdx] : ""
+        };
+      }).filter(function (r) { return r.id; });
+    }
+
+    function syncStoreInventoryCsv() {
+      var syncLabel = document.getElementById("inventorySyncLabel");
+      if (!STORE_CSV_URL) return Promise.resolve();
+      var sep = STORE_CSV_URL.indexOf("?") === -1 ? "?" : "&";
+      var url = STORE_CSV_URL + sep + "_=" + Date.now();
+
+      return fetch(url, { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(function (csvText) {
+          var rows = parseCsv(csvText);
+          var nextSoldOut = {};
+          var soldCount = 0;
+          var matched = 0;
+
+          rows.forEach(function (r) {
+            var item = EDITIONS.find(function (x) { return x.id === r.id; });
+            if (!item) return;
+            matched++;
+            item.soldOut = isSoldOutValue(r.status);
+            if (r.note) item.note = r.note;
+            if (r.title) item.title = r.title;
+            if (r.tag) item.tag = r.tag;
+            if (r.img) item.img = r.img;
+            if (r.categories) {
+              item.categories = r.categories.split(",").map(function (c) { return c.trim().toLowerCase(); }).filter(Boolean);
+            }
+            if (r.price) {
+              var p = parseFloat(String(r.price).replace(/[^0-9.]/g, ""));
+              if (!isNaN(p) && p > 0) item.price = p;
+            }
+            if (item.soldOut) {
+              nextSoldOut[item.id] = true;
+              soldCount++;
+            }
+          });
+
+          SOLD_OUT_IDS = nextSoldOut;
+          bag = bag.filter(function (id) { return !SOLD_OUT_IDS[id]; });
+          saveBag();
+          renderStore(currentFilter);
+          renderBag();
+          if (syncLabel) {
+            syncLabel.textContent = soldCount > 0 ? (matched - soldCount) + " In Stock / " + soldCount + " Sold Out" : "Live (" + matched + " In Stock)";
+          }
+        })
+        .catch(function () {
+          if (syncLabel) syncLabel.textContent = "Offline Default";
+        });
+    }
+
     function saveBag() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (e) {}
     }
@@ -917,20 +1068,26 @@
     }
 
     function renderStore(filter) {
+      currentFilter = filter || "all";
       var grid = document.getElementById("storeGrid");
       var list = EDITIONS.filter(function (item) {
-        return filter === "all" || item.categories.indexOf(filter) !== -1;
+        return currentFilter === "all" || item.categories.indexOf(currentFilter) !== -1;
       });
       grid.innerHTML = list.map(function (item) {
-        return '<article class="card">' +
-          '<img class="card-img" src="' + escapeText(item.img) + '" alt="' + escapeText(item.title) + '" />' +
+        var soldOut = Boolean(item.soldOut || SOLD_OUT_IDS[item.id]);
+        return '<article class="card' + (soldOut ? ' is-sold-out' : '') + '">' +
+          '<div class="card-media">' +
+            '<img class="card-img" src="' + escapeText(item.img) + '" alt="' + escapeText(item.title) + '" />' +
+            '<span class="card-badge' + (soldOut ? ' sold-out' : '') + '">' + (soldOut ? 'Sold Out' : escapeText(item.badge)) + '</span>' +
+          '</div>' +
           '<div class="card-body">' +
             '<div class="card-tag">' + escapeText(item.tag) + '</div>' +
             '<h3>' + escapeText(item.title) + '</h3>' +
             '<div class="card-price">$' + item.price.toFixed(2) + '</div>' +
+            '<p class="card-note">' + escapeText(soldOut ? 'Sold Out' : (item.note || '')) + '</p>' +
             '<div class="card-actions">' +
               '<button class="btn btn-ghost" type="button" data-open="' + escapeText(item.id) + '">What\'s Inside</button>' +
-              '<button class="btn btn-primary" type="button" data-add="' + escapeText(item.id) + '">Add to Bag</button>' +
+              '<button class="btn ' + (soldOut ? 'btn-ghost' : 'btn-primary') + '" type="button" data-add="' + escapeText(item.id) + '"' + (soldOut ? ' disabled' : '') + '>' + (soldOut ? 'Sold Out' : 'Add to Bag') + '</button>' +
             '</div>' +
           '</div>' +
         '</article>';
@@ -948,12 +1105,14 @@
       var item = EDITIONS.find(function (x) { return x.id === id; });
       if (!item) return;
       activeModalId = id;
+      var soldOut = Boolean(item.soldOut || SOLD_OUT_IDS[item.id]);
       document.getElementById("lastViewedLabel").textContent = item.badge;
       document.getElementById("modTag").textContent = item.tag;
       document.getElementById("modTitle").textContent = item.title;
-      document.getElementById("modPrice").textContent = "$" + item.price.toFixed(2);
+      document.getElementById("modPrice").textContent = "$" + item.price.toFixed(2) + (soldOut ? " • Sold Out" : "");
       document.getElementById("modImg").src = item.img;
       document.getElementById("modImg").alt = item.title;
+      document.getElementById("modNote").textContent = soldOut ? "Currently marked Sold Out in the store sheet." : (item.note || "");
       document.getElementById("modIncludes").innerHTML = item.includes.map(function (line) {
         return "<li>" + escapeText(line) + "</li>";
       }).join("");
@@ -968,6 +1127,9 @@
         tracksEl.style.display = "none";
         tracksEl.innerHTML = "";
       }
+      var addBtn = document.getElementById("modAddBtn");
+      addBtn.disabled = soldOut;
+      addBtn.textContent = soldOut ? "Sold Out" : "Add to Bag";
       document.getElementById("editionOverlay").classList.add("open");
       document.getElementById("editionOverlay").setAttribute("aria-hidden", "false");
     }
@@ -992,7 +1154,7 @@
 
     function addToBag(id) {
       var item = EDITIONS.find(function (x) { return x.id === id; });
-      if (!item) return;
+      if (!item || item.soldOut || SOLD_OUT_IDS[id]) return;
       bag.push(item.id);
       document.getElementById("bagStatus").textContent = "";
       saveBag();
@@ -1165,6 +1327,7 @@
     renderTracklist();
     renderStore("all");
     renderBag();
+    syncStoreInventoryCsv();
 
     var revealTargets = document.querySelectorAll(".section, .tour-card, .track-box, .scribble-note");
     for (var r = 0; r < revealTargets.length; r++) revealTargets[r].classList.add("reveal");
