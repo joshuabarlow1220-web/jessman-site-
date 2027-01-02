@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jessman Sterling — FIONA</title>
   <style>
+    @font-face {
+      font-family: "Cruze Freak";
+      src:
+        url("fonts/CruzeFreak-Regular.woff2") format("woff2"),
+        url("Cruze Freak.otf") format("opentype");
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #F4EFE6;
       --surface: #FAF7F2;
@@ -14,14 +24,18 @@
       --slate-dark: #2B333A;
       --line: rgba(61, 72, 82, 0.16);
       --radius: 6px;
+      --font-display: "Cruze Freak", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html, body { height: 100%; }
     body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-family: "Cruze Freak", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
@@ -50,9 +64,10 @@
       gap: 16px;
     }
     .brand {
+      font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.14em;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--slate-dark);
       background: none;
@@ -63,13 +78,27 @@
       display: flex;
       align-items: center;
       gap: 22px;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--slate);
     }
-    .nav a:hover { color: var(--ink); }
+    .nav button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav button:hover,
+    .nav button.active {
+      color: var(--ink);
+      border-bottom-color: var(--slate-dark);
+    }
     .header-actions { display: flex; align-items: center; gap: 10px; }
     .promo-btn, .menu-btn {
       background: transparent;
@@ -119,6 +148,21 @@
       to { transform: translateX(-50%); }
     }
 
+    /* Multi-Page View System */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .page {
+      display: none;
+      flex: 1;
+    }
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
     /* Background Crops */
     .crop-hero-bg {
       background:
@@ -136,12 +180,18 @@
         url("fiona-tour-bg.jpeg") 78% 28% / 340% no-repeat;
     }
 
-    /* Hero */
-    .hero-wrap { border-bottom: 1px solid var(--line); }
+    /* Hero (Standalone Home Screen) */
+    .hero-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
     .hero {
+      width: 100%;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 44px 24px 52px;
+      padding: 40px 24px;
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: 44px;
@@ -167,9 +217,10 @@
       border-radius: 999px;
     }
     .hero h1 {
+      font-family: var(--font-display);
       font-size: clamp(3.2rem, 7.2vw, 5.6rem);
       line-height: 0.94;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.02em;
       font-weight: 900;
       color: var(--slate-dark);
       margin-bottom: 16px;
@@ -208,12 +259,12 @@
     }
     .hero-media img { aspect-ratio: 1 / 1; object-fit: cover; }
 
-    /* Sections */
-    .section-band { border-bottom: 1px solid var(--line); }
+    /* Sections (Store / Tracklist pages) */
+    .section-band { flex: 1; border-bottom: 1px solid var(--line); }
     .section {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 52px 24px;
+      padding: 48px 24px 64px;
       position: relative;
       z-index: 1;
     }
@@ -228,8 +279,9 @@
       border-bottom: 1px solid var(--line);
     }
     .section-head h2 {
+      font-family: var(--font-display);
       font-size: clamp(1.6rem, 3vw, 2.2rem);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       color: var(--slate-dark);
     }
     .section-head p { color: var(--muted); font-size: 0.94rem; }
@@ -425,10 +477,6 @@
       font-size: 0.95rem;
     }
 
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
-    .reveal.is-visible { opacity: 1; transform: none; }
-
     /* Modals & Bag Drawer */
     .overlay {
       position: fixed;
@@ -468,14 +516,22 @@
     .modal-tracks { columns: 2; column-gap: 20px; margin: 10px 0 20px 18px; font-size: 0.88rem; }
     .promo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .menu-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .menu-links a {
+    .menu-links button {
+      width: 100%;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--bg);
+      color: var(--ink);
       font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .menu-links button.active {
+      border-color: var(--slate-dark);
+      background: var(--surface);
     }
 
     .drawer-overlay {
@@ -521,15 +577,16 @@
     .bag-status { margin-top: 10px; font-size: 0.82rem; color: var(--slate-dark); min-height: 1.2em; }
 
     footer {
-      padding: 36px 24px;
+      padding: 20px 24px;
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
       letter-spacing: 0.04em;
+      background: var(--bg);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ticker-track, .hero-media, .card, .card-img, .reveal, .overlay.open .modal,
+      .ticker-track, .hero-media, .card, .card-img, .overlay.open .modal,
       .scribble-path, .write-scribble__stroke {
         animation: none !important;
         transition: none !important;
@@ -552,11 +609,11 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <button type="button" class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">Jessman Sterling</button>
-      <nav class="nav">
-        <a href="#home">Fiona</a>
-        <a href="#store">Store</a>
-        <a href="#tracklist">Tracklist</a>
+      <button type="button" class="brand" data-page="home">Jessman Sterling</button>
+      <nav class="nav" aria-label="Primary">
+        <button type="button" class="active" data-page="home">Fiona</button>
+        <button type="button" data-page="store">Store</button>
+        <button type="button" data-page="tracklist">Tracklist</button>
       </nav>
       <div class="header-actions">
         <button class="promo-btn" id="openPromoBtn" type="button">Drop Info</button>
@@ -580,8 +637,9 @@
   </div>
 
   <main>
-    <div class="hero-wrap crop-hero-bg">
-      <section id="home" class="hero">
+    <!-- PAGE 1: HOME (Standalone screen — nothing below to scroll into) -->
+    <div id="page-home" class="page active hero-wrap crop-hero-bg">
+      <section class="hero" aria-label="Home">
         <div>
           <div class="hero-eyebrow-row">
             <span class="eyebrow">Fiona &bull; June 21, 2024</span>
@@ -592,8 +650,8 @@
             The 2024 studio album from Jessman Sterling. Featuring the lead single <strong>avidazen</strong>, limited splatter 7&quot; vinyl, heavyweight bone hoodie, and standard LP pressing.
           </p>
           <div class="hero-actions">
-            <a href="#store" class="btn btn-primary">Shop Fiona Era</a>
-            <a href="#tracklist" class="btn btn-ghost">View Tracklist</a>
+            <button type="button" class="btn btn-primary" data-page="store">Shop Fiona Era</button>
+            <button type="button" class="btn btn-ghost" data-page="tracklist">View Tracklist</button>
           </div>
         </div>
         <div class="hero-media">
@@ -602,8 +660,9 @@
       </section>
     </div>
 
-    <div class="section-band crop-store-bg">
-      <section id="store" class="section">
+    <!-- PAGE 2: STORE -->
+    <div id="page-store" class="page section-band crop-store-bg">
+      <section class="section" aria-label="Official Store">
         <div class="section-head">
           <div>
             <h2>Official Store</h2>
@@ -626,8 +685,9 @@
       </section>
     </div>
 
-    <div class="section-band crop-tracklist-bg">
-      <section id="tracklist" class="section">
+    <!-- PAGE 3: TRACKLIST -->
+    <div id="page-tracklist" class="page section-band crop-tracklist-bg">
+      <section class="section" aria-label="Tracklist">
         <div class="section-head">
           <div>
             <h2>Fiona — Tracklist</h2>
@@ -676,7 +736,7 @@
         Lead single <strong>avidazen</strong> (April 26, 2024) arrives ahead of the <em>Fiona</em> LP (June 21, 2024). Bundle alerts and pressing checks stay in your local bag.
       </p>
       <div class="promo-actions">
-        <a href="#store" class="btn btn-primary" id="promoShopBtn">Jump to Fiona Store</a>
+        <button type="button" class="btn btn-primary" id="promoShopBtn">Jump to Fiona Store</button>
         <button class="btn btn-ghost" id="dismissPromoBtn" type="button">Dismiss</button>
       </div>
     </div>
@@ -693,9 +753,9 @@
         <button class="close-btn" id="closeMenuBtn" type="button" aria-label="Close menu">&times;</button>
       </div>
       <ul class="menu-links" id="menuLinks">
-        <li><a href="#home">Fiona Hero <span>01</span></a></li>
-        <li><a href="#store">Official Store <span>02</span></a></li>
-        <li><a href="#tracklist">Tracklist (12) <span>03</span></a></li>
+        <li><button type="button" class="active" data-page="home">Fiona Home <span>01</span></button></li>
+        <li><button type="button" data-page="store">Official Store <span>02</span></button></li>
+        <li><button type="button" data-page="tracklist">Tracklist (12) <span>03</span></button></li>
       </ul>
     </div>
   </div>
@@ -895,9 +955,9 @@
         price: 15,
         img: "cd-lp-porch.jpeg",
         note: "In stock",
-        status: "available",
+        status: "sold_out",
         visible: true,
-        soldOut: false,
+        soldOut: true,
         includes: ["Clear jewel case CD", "Porch acoustic cover booklet"],
         tracks: LP1_TRACKS
       }
@@ -917,460 +977,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    function normalizeStatus(val) {
-      var s = String(val || "").trim().toLowerCase();
-      if (s === "sold out" || s === "sold_out" || s === "soldout" || s === "out of stock" || s === "true" || s === "0") {
-        return "sold_out";
-      }
-      if (s === "limited stock" || s === "limited_stock" || s === "limited" || s === "limited quantity" || s === "limited_quantity" || s === "low stock") {
-        return "limited";
-      }
-      if (s === "restocked" || s === "restock" || s === "back in stock") {
-        return "restocked";
-      }
-      return "available";
-    }
-
-    function isVisibleValue(val) {
-      if (val === undefined || val === null || String(val).trim() === "") return true;
-      var s = String(val).trim().toLowerCase();
-      return !(s === "false" || s === "no" || s === "off" || s === "0" || s === "hidden");
-    }
-
-    function getStatusBadge(item) {
-      var st = item.status || (item.soldOut ? "sold_out" : "available");
-      if (st === "sold_out") return { text: "Sold Out", cls: " sold-out", note: "Sold Out" };
-      if (st === "limited") return { text: "Limited Stock", cls: " limited", note: item.note || "Limited Stock" };
-      if (st === "restocked") return { text: "Restocked", cls: " restocked", note: item.note || "Back in stock" };
-      return { text: item.badge, cls: "", note: item.note || "" };
-    }
-
-    function splitCsvLine(line) {
-      var cols = [];
-      var cur = "";
-      var inQuotes = false;
-      for (var i = 0; i < line.length; i++) {
-        var ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === "," && !inQuotes) {
-          cols.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      cols.push(cur.trim());
-      return cols;
-    }
-
-    function parseCsv(text) {
-      var lines = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter(Boolean);
-      if (!lines.length) return [];
-      var headers = splitCsvLine(lines[0]).map(function (h) { return h.toLowerCase(); });
-      var idIdx = headers.indexOf("id");
-      var statusIdx = headers.indexOf("status");
-      var noteIdx = headers.indexOf("note");
-      var titleIdx = headers.indexOf("title");
-      var tagIdx = headers.indexOf("tag");
-      var catIdx = headers.indexOf("categories");
-      var priceIdx = headers.indexOf("price");
-      var imgIdx = headers.indexOf("img");
-      var visIdx = headers.indexOf("visible");
-
-      return lines.slice(1).map(function (line) {
-        var cols = splitCsvLine(line);
-        return {
-          id: idIdx !== -1 ? cols[idIdx] : "",
-          status: statusIdx !== -1 ? cols[statusIdx] : "",
-          note: noteIdx !== -1 ? cols[noteIdx] : "",
-          title: titleIdx !== -1 ? cols[titleIdx] : "",
-          tag: tagIdx !== -1 ? cols[tagIdx] : "",
-          categories: catIdx !== -1 ? cols[catIdx] : "",
-          price: priceIdx !== -1 ? cols[priceIdx] : "",
-          img: imgIdx !== -1 ? cols[imgIdx] : "",
-          visible: visIdx !== -1 ? cols[visIdx] : "true"
-        };
-      }).filter(function (r) { return r.id; });
-    }
-
-    function syncStoreInventoryCsv() {
-      var syncLabel = document.getElementById("inventorySyncLabel");
-      if (!STORE_CSV_URL) return Promise.resolve();
-      var sep = STORE_CSV_URL.indexOf("?") === -1 ? "?" : "&";
-      var url = STORE_CSV_URL + sep + "_=" + Date.now();
-
-      return fetch(url, { cache: "no-store" })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.text();
-        })
-        .then(function (csvText) {
-          var rows = parseCsv(csvText);
-          var nextSoldOut = {};
-          var soldCount = 0;
-          var limitedCount = 0;
-          var restockedCount = 0;
-          var matched = 0;
-
-          rows.forEach(function (r) {
-            var item = EDITIONS.find(function (x) { return x.id === r.id; });
-            if (!item) return;
-            matched++;
-            item.status = normalizeStatus(r.status);
-            item.soldOut = item.status === "sold_out";
-            item.visible = isVisibleValue(r.visible);
-            if (r.note) item.note = r.note;
-            if (r.title) item.title = r.title;
-            if (r.tag) item.tag = r.tag;
-            if (r.img) item.img = r.img;
-            if (r.categories) {
-              item.categories = r.categories.split(",").map(function (c) { return c.trim().toLowerCase(); }).filter(Boolean);
-            }
-            if (r.price) {
-              var p = parseFloat(String(r.price).replace(/[^0-9.]/g, ""));
-              if (!isNaN(p) && p > 0) item.price = p;
-            }
-            if (item.soldOut) {
-              nextSoldOut[item.id] = true;
-              soldCount++;
-            } else if (item.status === "limited") {
-              limitedCount++;
-            } else if (item.status === "restocked") {
-              restockedCount++;
-            }
-          });
-
-          SOLD_OUT_IDS = nextSoldOut;
-          bag = bag.filter(function (id) { return !SOLD_OUT_IDS[id]; });
-          saveBag();
-          renderStore(currentFilter);
-          renderBag();
-          if (syncLabel) {
-            var parts = [];
-            if (soldCount) parts.push(soldCount + " Sold Out");
-            if (limitedCount) parts.push(limitedCount + " Limited");
-            if (restockedCount) parts.push(restockedCount + " Restocked");
-            syncLabel.textContent = parts.length ? parts.join(" • ") : "Live (" + matched + " In Stock)";
-          }
-        })
-        .catch(function () {
-          if (syncLabel) syncLabel.textContent = "Offline Default";
-        });
-    }
-
-    function saveBag() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (e) {}
-    }
-
-    function renderTracklist() {
-      document.getElementById("disc1List").innerHTML = FIONA_DISC_1.map(function (tr, i) {
-        return '<li><span><span class="track-num">' + (i + 1) + '</span>' + escapeText(tr.t) + '</span><span class="track-len">' + escapeText(tr.l) + '</span></li>';
-      }).join("");
-    }
-
-    function renderStore(filter) {
-      currentFilter = filter || "all";
-      var grid = document.getElementById("storeGrid");
-      var list = EDITIONS.filter(function (item) {
-        if (!isVisibleValue(item.visible)) return false;
-        return currentFilter === "all" || item.categories.indexOf(currentFilter) !== -1;
-      });
-      grid.innerHTML = list.map(function (item) {
-        var soldOut = Boolean(item.soldOut || SOLD_OUT_IDS[item.id]);
-        var badgeInfo = getStatusBadge(item);
-        return '<article class="card' + (soldOut ? ' is-sold-out' : '') + '">' +
-          '<div class="card-media">' +
-            '<img class="card-img" src="' + escapeText(item.img) + '" alt="' + escapeText(item.title) + '" />' +
-            '<span class="card-badge' + badgeInfo.cls + '">' + escapeText(badgeInfo.text) + '</span>' +
-          '</div>' +
-          '<div class="card-body">' +
-            '<div class="card-tag">' + escapeText(item.tag) + '</div>' +
-            '<h3>' + escapeText(item.title) + '</h3>' +
-            '<div class="card-price">$' + item.price.toFixed(2) + '</div>' +
-            '<p class="card-note">' + escapeText(badgeInfo.note) + '</p>' +
-            '<div class="card-actions">' +
-              '<button class="btn btn-ghost" type="button" data-open="' + escapeText(item.id) + '">What\'s Inside</button>' +
-              '<button class="btn ' + (soldOut ? 'btn-ghost' : 'btn-primary') + '" type="button" data-add="' + escapeText(item.id) + '"' + (soldOut ? ' disabled' : '') + '>' + (soldOut ? 'Sold Out' : 'Add to Bag') + '</button>' +
-            '</div>' +
-          '</div>' +
-        '</article>';
-      }).join("");
-
-      grid.querySelectorAll("[data-open]").forEach(function (btn) {
-        btn.addEventListener("click", function () { openModal(btn.getAttribute("data-open")); });
-      });
-      grid.querySelectorAll("[data-add]").forEach(function (btn) {
-        btn.addEventListener("click", function () { addToBag(btn.getAttribute("data-add")); });
-      });
-    }
-
-    function openModal(id) {
-      var item = EDITIONS.find(function (x) { return x.id === id; });
-      if (!item) return;
-      activeModalId = id;
-      var soldOut = Boolean(item.soldOut || SOLD_OUT_IDS[item.id]);
-      var badgeInfo = getStatusBadge(item);
-      document.getElementById("lastViewedLabel").textContent = item.badge;
-      document.getElementById("modTag").textContent = item.tag;
-      document.getElementById("modTitle").textContent = item.title;
-      document.getElementById("modPrice").textContent = "$" + item.price.toFixed(2) + (item.status && item.status !== "available" ? " • " + badgeInfo.text : "");
-      document.getElementById("modImg").src = item.img;
-      document.getElementById("modImg").alt = item.title;
-      document.getElementById("modNote").textContent = soldOut ? "Currently marked Sold Out in the store sheet." : (badgeInfo.note || "");
-      document.getElementById("modIncludes").innerHTML = item.includes.map(function (line) {
-        return "<li>" + escapeText(line) + "</li>";
-      }).join("");
-      var tracksEl = document.getElementById("modTracks");
-      var labelEl = document.getElementById("modTrackLabel");
-      if (item.tracks.length) {
-        labelEl.style.display = "block";
-        tracksEl.style.display = "block";
-        tracksEl.innerHTML = item.tracks.map(function (t) { return "<li>" + escapeText(t) + "</li>"; }).join("");
-      } else {
-        labelEl.style.display = "none";
-        tracksEl.style.display = "none";
-        tracksEl.innerHTML = "";
-      }
-      var addBtn = document.getElementById("modAddBtn");
-      addBtn.disabled = soldOut;
-      addBtn.textContent = soldOut ? "Sold Out" : "Add to Bag";
-      document.getElementById("editionOverlay").classList.add("open");
-      document.getElementById("editionOverlay").setAttribute("aria-hidden", "false");
-    }
-
-    function closeModal() {
-      document.getElementById("editionOverlay").classList.remove("open");
-      document.getElementById("editionOverlay").setAttribute("aria-hidden", "true");
-    }
-
-    var promoOverlay = document.getElementById("promoOverlay");
-    function openPromo() {
-      promoOverlay.classList.add("open");
-      promoOverlay.setAttribute("aria-hidden", "false");
-    }
-    function closePromo(persist) {
-      promoOverlay.classList.remove("open");
-      promoOverlay.setAttribute("aria-hidden", "true");
-      if (persist) {
-        try { sessionStorage.setItem(PROMO_KEY, "1"); } catch (e) {}
-      }
-    }
-
-    function addToBag(id) {
-      var item = EDITIONS.find(function (x) { return x.id === id; });
-      if (!item || item.soldOut || SOLD_OUT_IDS[id]) return;
-      bag.push(item.id);
-      document.getElementById("bagStatus").textContent = "";
-      saveBag();
-      renderBag();
-      openBag();
-    }
-
-    function removeFromBag(index) {
-      bag.splice(index, 1);
-      saveBag();
-      renderBag();
-    }
-
-    function renderBag() {
-      document.getElementById("bagCount").textContent = bag.length;
-      var container = document.getElementById("bagItems");
-      if (!bag.length) {
-        container.innerHTML = '<p style="color:var(--muted);font-size:0.92rem;">Your bag is empty.</p>';
-        document.getElementById("bagSubtotal").textContent = "$0.00";
-        return;
-      }
-      var total = 0;
-      container.innerHTML = bag.map(function (id, i) {
-        var item = EDITIONS.find(function (x) { return x.id === id; });
-        if (!item) return "";
-        total += item.price;
-        return '<div class="bag-item">' +
-          '<img src="' + escapeText(item.img) + '" alt="" />' +
-          '<div><div style="font-size:0.88rem;font-weight:700;">' + escapeText(item.title) + '</div><div style="font-size:0.82rem;color:var(--muted);">$' + item.price.toFixed(2) + '</div></div>' +
-          '<button class="bag-remove" type="button" data-rm="' + i + '">Remove</button>' +
-        '</div>';
-      }).join("");
-      document.getElementById("bagSubtotal").textContent = "$" + total.toFixed(2);
-      container.querySelectorAll("[data-rm]").forEach(function (btn) {
-        btn.addEventListener("click", function () { removeFromBag(Number(btn.getAttribute("data-rm"))); });
-      });
-    }
-
-    function openBag() {
-      document.getElementById("bagOverlay").classList.add("open");
-      document.getElementById("bagOverlay").setAttribute("aria-hidden", "false");
-    }
-    function closeBag() {
-      document.getElementById("bagOverlay").classList.remove("open");
-      document.getElementById("bagOverlay").setAttribute("aria-hidden", "true");
-      document.getElementById("checkoutForm").classList.remove("open");
-    }
-
-    function closeMenu() {
-      var menuOverlay = document.getElementById("menuOverlay");
-      menuOverlay.classList.remove("open");
-      menuOverlay.setAttribute("aria-hidden", "true");
-    }
-
-    function wrapScribbleTargets() {
-      var targets = document.querySelectorAll(".hero h1, .section-head h2");
-      for (var i = 0; i < targets.length; i++) {
-        var el = targets[i];
-        if (el.querySelector(".scribble-svg")) continue;
-        var wrap = document.createElement("span");
-        wrap.className = "scribble-wrap";
-        while (el.firstChild) wrap.appendChild(el.firstChild);
-        wrap.insertAdjacentHTML(
-          "beforeend",
-          '<svg class="scribble-svg" viewBox="0 0 240 28" preserveAspectRatio="none" aria-hidden="true">' +
-            '<path class="scribble-path" pathLength="1" d="M4 19 C48 7, 94 25, 146 12 C184 4, 214 22, 236 14" />' +
-          '</svg>'
-        );
-        el.appendChild(wrap);
-      }
-    }
-
-    function initWriteScribbles() {
-      var nodes = document.querySelectorAll("[data-write-scribble]");
-      for (var i = 0; i < nodes.length; i++) {
-        var el = nodes[i];
-        if (el.getAttribute("data-ready") === "1") continue;
-        var word = el.getAttribute("data-write-scribble") || "";
-        el.setAttribute("data-ready", "1");
-        el.innerHTML =
-          '<span class="write-scribble__word">' + escapeText(word) + "</span>" +
-          '<svg class="write-scribble__svg" viewBox="0 0 180 54" preserveAspectRatio="none" aria-hidden="true">' +
-            '<path class="write-scribble__stroke" pathLength="1" d="M6 38 C36 12, 68 48, 102 20 C130 6, 154 42, 174 22" />' +
-            '<path class="write-scribble__stroke write-scribble__stroke--delay" pathLength="1" d="M14 46 Q92 52 168 41" />' +
-          "</svg>";
-        el.addEventListener("click", function () {
-          this.classList.remove("is-writing");
-          void this.offsetWidth;
-          this.classList.add("is-writing");
-        });
-      }
-
-      var targets = document.querySelectorAll(".write-scribble");
-      if (!("IntersectionObserver" in window)) {
-        for (var k = 0; k < targets.length; k++) targets[k].classList.add("is-writing");
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        for (var j = 0; j < entries.length; j++) {
-          if (entries[j].isIntersecting) {
-            entries[j].target.classList.add("is-writing");
-            io.unobserve(entries[j].target);
-          }
-        }
-      }, { threshold: 0.2 });
-      for (var t = 0; t < targets.length; t++) io.observe(targets[t]);
-    }
-
-    document.getElementById("openPromoBtn").addEventListener("click", openPromo);
-    document.getElementById("closePromoBtn").addEventListener("click", function () { closePromo(true); });
-    document.getElementById("dismissPromoBtn").addEventListener("click", function () { closePromo(true); });
-    document.getElementById("promoShopBtn").addEventListener("click", function () { closePromo(false); });
-    promoOverlay.addEventListener("click", function (e) { if (e.target === promoOverlay) closePromo(true); });
-
-    document.getElementById("filterBar").addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-filter]");
-      if (!btn) return;
-      document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      renderStore(btn.getAttribute("data-filter"));
-    });
-
-    document.getElementById("openMenuBtn").addEventListener("click", function () {
-      var menuOverlay = document.getElementById("menuOverlay");
-      menuOverlay.classList.add("open");
-      menuOverlay.setAttribute("aria-hidden", "false");
-    });
-    document.getElementById("closeMenuBtn").addEventListener("click", closeMenu);
-    document.getElementById("menuOverlay").addEventListener("click", function (e) { if (e.target === this) closeMenu(); });
-    document.getElementById("menuLinks").addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    document.getElementById("editionOverlay").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
-    document.getElementById("modAddBtn").addEventListener("click", function () {
-      if (activeModalId) { closeModal(); addToBag(activeModalId); }
-    });
-    document.getElementById("openBagBtn").addEventListener("click", openBag);
-    document.getElementById("closeBagBtn").addEventListener("click", closeBag);
-    document.getElementById("bagOverlay").addEventListener("click", function (e) { if (e.target === this) closeBag(); });
-
-    document.getElementById("startCheckoutBtn").addEventListener("click", function () {
-      if (!bag.length) {
-        document.getElementById("bagStatus").textContent = "Add an edition before checking out.";
-        return;
-      }
-      document.getElementById("checkoutForm").classList.add("open");
-      document.getElementById("bagStatus").textContent = "";
-    });
-    document.getElementById("checkoutForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var email = document.getElementById("checkoutEmail").value.trim();
-      bag = [];
-      saveBag();
-      renderBag();
-      this.reset();
-      this.classList.remove("open");
-      document.getElementById("bagStatus").textContent = "Demo order recorded for " + email + " (no real charge).";
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeModal();
-        closeBag();
-        closePromo(true);
-        closeMenu();
-      }
-    });
-
-    wrapScribbleTargets();
-    initWriteScribbles();
-    renderTracklist();
-    renderStore("all");
-    renderBag();
-    syncStoreInventoryCsv();
-
-    var revealTargets = document.querySelectorAll(".section, .track-box, .scribble-note");
-    for (var r = 0; r < revealTargets.length; r++) revealTargets[r].classList.add("reveal");
-
-    if ("IntersectionObserver" in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) {
-            entries[i].target.classList.add("is-visible");
-            observer.unobserve(entries[i].target);
-          }
-        }
-      }, { threshold: 0.12 });
-      for (var t = 0; t < revealTargets.length; t++) observer.observe(revealTargets[t]);
-
-      var scribbleEls = document.querySelectorAll(".scribble-wrap");
-      var scribbleObserver = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) {
-            entries[i].target.classList.add("is-scribbled");
-            scribbleObserver.unobserve(entries[i].target);
-          }
-        }
-      }, { threshold: 0.25 });
-      for (var s = 0; s < scribbleEls.length; s++) scribbleObserver.observe(scribbleEls[s]);
-    } else {
-      for (var f = 0; f < revealTargets.length; f++) revealTargets[f].classList.add("is-visible");
-      document.querySelectorAll(".scribble-wrap").forEach(function (el) { el.classList.add("is-scribbled"); });
-    }
-
-    var alreadyDismissed = false;
-    try { alreadyDismissed = sessionStorage.getItem(PROMO_KEY) === "1"; } catch (e) {}
-    if (!alreadyDismissed) setTimeout(openPromo, 650);
-  </script>
-</body>
-</html>
+    function openPage(name) {
+      var pages = document.querySelectorAll(".page");
+      for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
+      var target =
